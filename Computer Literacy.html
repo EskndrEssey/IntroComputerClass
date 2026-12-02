@@ -1,0 +1,1835 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Literacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Cinzel:wght@700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2140;--muted:#4f5578;--bg:#fff7ec;--card:#fff;--line:#eadfce;--c:#7c4dff;--fs:1;--good:#1fa85a;--bad:#e0344f}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,'Segoe UI',system-ui,sans-serif;font-size:calc(20px * var(--fs));display:flex;flex-direction:column;min-height:100vh;
+ background-image:radial-gradient(circle at 8% 12%,color-mix(in srgb,var(--c) 10%,transparent) 0 120px,transparent 121px),radial-gradient(circle at 95% 90%,color-mix(in srgb,var(--c) 9%,transparent) 0 160px,transparent 161px);transition:background-color .4s}
+button{font-family:inherit}
+/* ---------- top bar ---------- */
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;border-bottom:5px solid var(--c);position:sticky;top:0;z-index:20}
+#chap{flex:1;font-weight:900;color:var(--c);font-size:1.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;gap:8px}
+.tbtn{font-size:.85em;font-weight:800;border:3px solid var(--line);background:#fff;border-radius:14px;padding:8px 14px;cursor:pointer;color:var(--ink);min-height:48px}
+.tbtn:hover{border-color:var(--c)}
+.tbtn.on{background:var(--c);color:#fff;border-color:var(--c)}
+/* ---------- slide ---------- */
+main{flex:1;display:flex;padding:18px 16px;overflow-x:clip}
+.slide{flex:1;display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;max-width:1450px;margin:0 auto;width:100%;animation:slideIn .55s cubic-bezier(.2,.9,.3,1) both}
+.slide.back{animation-name:slideBack}
+@keyframes slideIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes slideBack{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+.art{background:#fff;border-radius:30px;box-shadow:0 10px 0 color-mix(in srgb,var(--c) 22%,var(--line));padding:14px;border:4px solid color-mix(in srgb,var(--c) 35%,white);position:relative;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.art>svg.scene{width:100%;height:auto;max-height:68vh;display:block}
+.kick{display:inline-block;background:var(--c);color:#fff;font-weight:800;border-radius:999px;padding:5px 16px;font-size:.78em;letter-spacing:.02em}
+.txt h1{font-size:2.15em;line-height:1.08;margin:.25em 0 .4em;font-weight:900}
+.body{font-size:1.12em;line-height:1.55}
+.body b{color:var(--c)}
+.body ul{padding-left:1.1em;margin:.5em 0}
+.body li{margin:.3em 0}
+.tip{margin-top:18px;background:color-mix(in srgb,var(--c) 11%,white);border-left:9px solid var(--c);border-radius:18px;padding:14px 18px;font-size:1.02em;line-height:1.45;animation:fadeUp .6s .5s both}
+.tip .tl{font-weight:900;display:block;margin-bottom:4px;color:var(--c)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* hero + chapter slides */
+.slide.hero .txt h1{font-size:2.8em;background:linear-gradient(90deg,#7c4dff,#e53965,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slide.chap{grid-template-columns:1fr;text-align:center;justify-items:center;background:var(--c);color:#fff;border-radius:36px;padding:34px 24px;position:relative;overflow:hidden;box-shadow:0 12px 0 color-mix(in srgb,var(--c) 60%,black)}
+.chap .bigicon{font-size:6em;line-height:1;animation:bounceIn 1s cubic-bezier(.34,1.56,.64,1) both,floaty 3s 1s ease-in-out infinite}
+.chap .cnum{font-weight:900;font-size:1.1em;opacity:.9;letter-spacing:.12em;text-transform:uppercase;margin-top:10px}
+.chap h1{font-size:3em;margin:.1em 0 .2em;font-weight:900;animation:fadeUp .6s .2s both}
+.chap p{font-size:1.3em;max-width:820px;margin:0 auto;line-height:1.45;animation:fadeUp .6s .35s both}
+.clist{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:980px}
+.clist li{background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 20px;font-weight:800;font-size:1.02em;animation:pop .5s both}
+.chap .bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.13);animation:floaty 6s ease-in-out infinite}
+@keyframes bounceIn{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+@keyframes floaty{50%{transform:translateY(-14px)}}
+/* ---------- footer ---------- */
+footer{display:flex;gap:14px;align-items:center;padding:12px 16px;background:#fff;border-top:3px solid var(--line);position:sticky;bottom:0;z-index:20}
+.nav{font-weight:900;font-size:1.15em;border:none;border-radius:18px;padding:15px 30px;cursor:pointer;background:#ece6fb;color:var(--ink);box-shadow:0 5px 0 #cfc4ee;min-height:60px}
+.nav.go{background:#21b65a;color:#fff;box-shadow:0 5px 0 #168a42}
+.nav:active{transform:translateY(4px);box-shadow:0 1px 0 #168a42}
+.nav:disabled{opacity:.35;cursor:default}
+#prog{flex:1;min-width:60px}
+#track{height:16px;background:#f0e9de;border-radius:99px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#2f80ed,#00a8a8,#27ae60,#ff8a00,#e53965);background-size:900px 100%;border-radius:99px;transition:width .5s}
+#count{text-align:center;font-weight:800;color:var(--muted);font-size:.8em;margin-top:5px}
+/* ---------- menu ---------- */
+#menu{position:fixed;inset:0;background:rgba(20,22,45,.55);z-index:50;display:flex;justify-content:flex-start}
+#menu[hidden]{display:none}
+#menu .panel{background:#fff;width:min(520px,100%);height:100%;overflow:auto;padding:20px;animation:slideBack .3s both}
+#menu h2{margin:.2em 0 .6em}
+#menu .mch{font-weight:900;margin:16px 0 6px;padding:6px 12px;border-radius:12px;color:#fff}
+#menu button.mi{display:block;width:100%;text-align:left;font-size:.95em;font-weight:700;border:none;background:none;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--ink)}
+#menu button.mi:hover,#menu button.mi.cur{background:#f3eefc}
+/* ---------- svg animation kit ---------- */
+svg.scene text{font-family:Nunito,'Segoe UI',system-ui,sans-serif}
+svg.scene *{transform-box:fill-box}
+.pop{animation:pop .7s cubic-bezier(.34,1.56,.64,1) both;transform-origin:center}
+.drop{animation:drop .9s cubic-bezier(.34,1.3,.64,1) both}
+.rise{animation:rise .8s ease-out both}
+.fade{animation:fade .9s ease both}
+.slL{animation:slL .9s cubic-bezier(.34,1.2,.64,1) both}
+.slR{animation:slR .9s cubic-bezier(.34,1.2,.64,1) both}
+.grow{animation:grow 1s ease-out both;transform-origin:50% 100%}
+.lid{animation:lid 1.6s .2s cubic-bezier(.34,1.25,.64,1) both;transform-origin:50% 100%}
+.float{animation:float 3.2s ease-in-out infinite}
+.bob{animation:bob 1.4s ease-in-out infinite}
+.spin{animation:spin 4s linear infinite;transform-origin:center}
+.spinr{animation:spin 3s linear infinite reverse;transform-origin:center}
+.spinf{animation:spin .5s linear infinite;transform-origin:center}
+.pulse{animation:pulse 1.8s ease-in-out infinite;transform-origin:center}
+.blink{animation:blink 1s linear infinite}
+.dash{stroke-dasharray:10 12;animation:dash .8s linear infinite}
+.wave{animation:wave 2.1s ease-out infinite;transform-origin:center;opacity:0}
+.shake{animation:shake .5s ease-in-out infinite;transform-origin:center}
+.ring{animation:ring 1.2s ease-in-out infinite;transform-origin:center}
+.note{animation:note 3s ease-out infinite;opacity:0}
+.cyc{animation:cyc 9s infinite;opacity:0}
+.paper{animation:paper 3s ease-in-out infinite;transform-origin:50% 0}
+.plug{animation:plug 3s ease-in-out infinite}
+.charge{animation:charge 3s ease-in-out infinite;transform-origin:0 50%}
+.hit{fill:#ffb020!important;stroke:#e08a00!important}
+.bulb .glass{fill:#e3e6f0;transition:fill .35s}
+.bulb.on .glass{fill:#ffd23f}
+.bulb .rays{opacity:0;transition:opacity .35s}
+.bulb.on .rays{opacity:1}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes drop{from{transform:translateY(-340px);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(50px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slL{from{transform:translateX(-260px);opacity:0}to{transform:none;opacity:1}}
+@keyframes slR{from{transform:translateX(260px);opacity:0}to{transform:none;opacity:1}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes lid{from{transform:scaleY(.04)}to{transform:none}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.1)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
+@keyframes dash{to{stroke-dashoffset:-22}}
+@keyframes wave{0%{transform:scale(.3);opacity:.95}100%{transform:scale(1.5);opacity:0}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) translateX(-3px)}75%{transform:rotate(3deg) translateX(3px)}}
+@keyframes ring{0%,40%,100%{transform:rotate(0)}5%,15%,25%,35%{transform:rotate(-12deg)}10%,20%,30%{transform:rotate(12deg)}}
+@keyframes note{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(-30px,-130px);opacity:0}}
+@keyframes cyc{0%{opacity:0}3%,30%{opacity:1}34%,100%{opacity:0}}
+@keyframes paper{0%,15%{transform:scaleY(0)}60%,90%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes plug{0%,20%{transform:translateX(-60px)}50%,90%{transform:none}100%{transform:translateX(-60px)}}
+@keyframes charge{0%{transform:scaleX(.1)}80%,100%{transform:scaleX(1)}}
+/* how-to slide cursor */
+.mvclick{animation:mvclick 3.2s ease-in-out infinite}
+@keyframes mvclick{0%{transform:translate(-330px,190px)}45%,100%{transform:translate(0,0)}52%{transform:translate(0,0) scale(.85)}58%{transform:translate(0,0) scale(1)}}
+.ripple{animation:ripple 3.2s ease-out infinite;transform-origin:center;opacity:0}
+@keyframes ripple{0%,50%{transform:scale(.3);opacity:0}52%{opacity:1}80%,100%{transform:scale(1.7);opacity:0}}
+/* mouse slide */
+.mmove{animation:mmove 5s ease-in-out infinite}
+.cmove{animation:cmove 5s ease-in-out infinite}
+@keyframes mmove{0%,100%{transform:translate(0,0)}25%{transform:translate(22px,0)}50%{transform:translate(22px,15px)}75%{transform:translate(-18px,15px)}}
+@keyframes cmove{0%,100%{transform:translate(0,0)}25%{transform:translate(66px,0)}50%{transform:translate(66px,45px)}75%{transform:translate(-54px,45px)}}
+/* phone swipe */
+.swipe{animation:swipe 7.5s ease-in-out infinite}
+@keyframes swipe{0%,22%{transform:translateX(0)}33%,55%{transform:translateX(-54px)}66%,88%{transform:translateX(-108px)}100%{transform:translateX(0)}}
+.finger{animation:finger 2.5s ease-in-out infinite}
+@keyframes finger{0%,40%{transform:translateX(0);opacity:0}45%{opacity:.75}80%{transform:translateX(-36px);opacity:.75}90%,100%{transform:translateX(-36px);opacity:0}}
+.tap{animation:tap 2s ease-in-out infinite}
+@keyframes tap{0%,30%{opacity:0;transform:scale(1.4)}45%{opacity:.8;transform:scale(1)}70%,100%{opacity:0;transform:scale(1)}}
+/* memory vs storage */
+.mem-paper{animation:mempaper 10s ease-in-out infinite}
+@keyframes mempaper{0%{transform:translate(0,0);opacity:0}6%{transform:translate(0,0);opacity:1}25%,60%{transform:translate(-385px,62px);opacity:1}68%,100%{transform:translate(-385px,62px);opacity:0}}
+.mem-off{animation:memoff 10s infinite;opacity:0}
+@keyframes memoff{0%,60%{opacity:0}63%,92%{opacity:1}96%,100%{opacity:0}}
+.mem-dim{animation:memdim 10s infinite;opacity:0}
+@keyframes memdim{0%,60%{opacity:0}63%,92%{opacity:.35}96%,100%{opacity:0}}
+.mem-on{animation:memon 10s infinite;opacity:0}
+@keyframes memon{0%,22%{opacity:0}26%,58%{opacity:1}61%,100%{opacity:0}}
+/* files & folders */
+.ff-paper{animation:ffpaper 8s ease-in-out infinite}
+@keyframes ffpaper{0%,10%{transform:none;opacity:1}35%{transform:translate(262px,30px) scale(.45);opacity:1}40%,100%{transform:translate(262px,30px) scale(.45);opacity:0}}
+.ff-folder{animation:fffolder 8s ease-in-out infinite}
+@keyframes fffolder{0%,45%{transform:none;opacity:1}70%{transform:translate(250px,-38px) scale(.55);opacity:1}74%,100%{transform:translate(250px,-38px) scale(.55);opacity:0}}
+.ff-drawer{animation:ffdrawer 8s ease-in-out infinite}
+@keyframes ffdrawer{0%,40%{transform:none}48%,72%{transform:translateX(-46px)}80%,100%{transform:none}}
+.ff-path{animation:ffpath 8s infinite;opacity:0}
+@keyframes ffpath{0%,74%{opacity:0}80%,96%{opacity:1}100%{opacity:0}}
+/* shut down sequence */
+.sd-cur{animation:sdcur 10s ease-in-out infinite}
+@keyframes sdcur{0%{transform:translate(520px,230px)}15%,19%{transform:translate(118px,392px)}17%{transform:translate(118px,392px) scale(.8)}36%,42%{transform:translate(132px,352px)}39%{transform:translate(132px,352px) scale(.8)}56%,64%{transform:translate(262px,300px)}60%{transform:translate(262px,300px) scale(.8)}75%,100%{transform:translate(262px,300px)}}
+.sd-menu{animation:sdmenu 10s infinite;opacity:0}
+@keyframes sdmenu{0%,18%{opacity:0}20%,66%{opacity:1}68%,100%{opacity:0}}
+.sd-sub{animation:sdsub 10s infinite;opacity:0}
+@keyframes sdsub{0%,40%{opacity:0}42%,66%{opacity:1}68%,100%{opacity:0}}
+.sd-hl{animation:sdhl 10s infinite;opacity:0}
+@keyframes sdhl{0%,55%{opacity:0}57%,66%{opacity:1}68%,100%{opacity:0}}
+.sd-black{animation:sdblack 10s infinite;opacity:0}
+@keyframes sdblack{0%,66%{opacity:0}72%,94%{opacity:1}100%{opacity:0}}
+.sd-c1{animation:sdc1 10s infinite;opacity:0}.sd-c2{animation:sdc2 10s infinite;opacity:0}.sd-c3{animation:sdc3 10s infinite;opacity:0}.sd-c4{animation:sdc4 10s infinite;opacity:0}
+@keyframes sdc1{0%,8%{opacity:0}11%,37%{opacity:1}40%,100%{opacity:0}}
+@keyframes sdc2{0%,37%{opacity:0}40%,55%{opacity:1}57%,100%{opacity:0}}
+@keyframes sdc3{0%,55%{opacity:0}57%,68%{opacity:1}70%,100%{opacity:0}}
+@keyframes sdc4{0%,70%{opacity:0}73%,94%{opacity:1}97%,100%{opacity:0}}
+/* website request/response */
+.ws-req{animation:wsreq 6s ease-in-out infinite}
+@keyframes wsreq{0%{transform:translateX(0);opacity:0}5%{opacity:1}38%{transform:translateX(250px);opacity:1}42%,100%{transform:translateX(250px);opacity:0}}
+.ws-res{animation:wsres 6s ease-in-out infinite;opacity:0}
+@keyframes wsres{0%,45%{transform:translateX(0);opacity:0}50%{opacity:1}82%{transform:translateX(-250px);opacity:1}86%,100%{transform:translateX(-250px);opacity:0}}
+.ws-page{animation:wspage 6s infinite;opacity:0}
+@keyframes wspage{0%,84%{opacity:0}88%,98%{opacity:1}100%{opacity:0}}
+/* traffic light */
+.tl-r{animation:tlr 7.5s infinite}.tl-y{animation:tly 7.5s infinite}.tl-g{animation:tlg 7.5s infinite}
+@keyframes tlr{0%,32%{opacity:1}34%,100%{opacity:.18}}
+@keyframes tly{0%,32%{opacity:.18}34%,65%{opacity:1}67%,100%{opacity:.18}}
+@keyframes tlg{0%,65%{opacity:.18}67%,99%{opacity:1}100%{opacity:.18}}
+/* scam phone bubbles */
+.sp1,.sp2,.sp3,.sp4{animation:sp 12s infinite;opacity:0}
+.sp2{animation-delay:3s}.sp3{animation-delay:6s}.sp4{animation-delay:9s}
+@keyframes sp{0%{opacity:0;transform:scale(.6)}4%,22%{opacity:1;transform:none}26%,100%{opacity:0}}
+/* ---------- interactive widgets ---------- */
+.bigbtn{font-size:1.15em;font-weight:900;border:none;border-radius:18px;padding:14px 26px;cursor:pointer;background:var(--c);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 65%,black);margin:10px 4px 4px}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 65%,black)}
+.bigbtn.alt{background:#fff;color:var(--ink);border:3px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.status{font-weight:800;font-size:1.05em;text-align:center;min-height:2.6em;padding:6px 10px;line-height:1.3}
+.quiz{width:100%;padding:10px 14px;text-align:center}
+.qq{font-size:1.5em;font-weight:900;margin:8px 0 20px;line-height:1.25}
+.opts{display:grid;gap:14px}
+.opt{font-size:1.25em;font-weight:800;padding:18px;border-radius:20px;border:4px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);transition:transform .15s}
+.opt:hover{border-color:var(--c);transform:scale(1.02)}
+.opt.right{background:#dff7e7;border-color:var(--good)}
+.opt.wrong{background:#ffe3e7;border-color:var(--bad);animation:shakeX .4s}
+@keyframes shakeX{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{margin-top:18px;font-size:1.15em;font-weight:800;min-height:2em;line-height:1.4}
+.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}
+.confetti{position:absolute;width:12px;height:18px;top:-20px;z-index:9;pointer-events:none;animation:fall 2.6s ease-in forwards;border-radius:3px}
+@keyframes fall{to{transform:translateY(700px) rotate(720deg);opacity:.6}}
+/* playground */
+.play{position:relative;width:100%;height:440px;max-height:62vh;min-height:330px;border-radius:22px;background:linear-gradient(#bfe6ff,#e9f7ff 70%,#d9f3d0);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.pmsg{position:absolute;left:0;right:0;top:10px;text-align:center;font-weight:900;font-size:1.15em;z-index:3;padding:0 10px}
+.pmsg span{color:var(--c)}
+.balloon{position:absolute;border:none;background:none;cursor:pointer;padding:0;width:96px;height:140px;animation:float 3s ease-in-out infinite}
+.balloon svg{width:100%;height:100%}
+.balloon.popped{animation:burst .35s forwards;pointer-events:none}
+@keyframes burst{to{transform:scale(1.8);opacity:0}}
+.boom{position:absolute;font-size:56px;pointer-events:none;animation:burst .7s forwards}
+.folderbtn{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);border:4px solid transparent;border-radius:22px;background:none;cursor:pointer;padding:14px 20px;text-align:center;font-size:1.05em;font-weight:900;color:var(--ink)}
+.folderbtn .ficon{font-size:110px;line-height:1;display:block}
+.folderbtn.sel{background:rgba(47,128,237,.18);border-color:#2f80ed}
+.openwin{position:absolute;inset:60px 30px 24px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:4;animation:pop .35s both;display:flex;flex-direction:column}
+.openwin .bar{display:flex;align-items:center;justify-content:space-between;background:#2f80ed;color:#fff;font-weight:900;padding:8px 8px 8px 16px;border-radius:18px 18px 0 0}
+.openwin .bar button{font-size:1.1em;font-weight:900;border:none;background:#e0344f;color:#fff;border-radius:10px;width:48px;height:42px;cursor:pointer}
+.photos{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;font-size:58px;place-items:center}
+.ctxmenu{position:absolute;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:6;padding:6px;min-width:150px;font-weight:800}
+.ctxmenu div{padding:9px 14px;border-radius:8px}
+.ctxmenu div:hover{background:#eef4ff}
+.scrollbox{position:absolute;left:8%;right:8%;top:60px;bottom:20px;background:#fff;border-radius:18px;overflow-y:scroll;padding:10px 20px;box-shadow:inset 0 0 0 3px #d7e6f5;touch-action:pan-y}
+.scrollbox .it{font-size:1.4em;font-weight:800;padding:20px 6px;border-bottom:2px dashed #e5ecf5}
+.scrollbox .gift{font-size:1.4em;font-weight:900;text-align:center;padding:30px 6px 40px;color:var(--c)}
+.scrollbox .gift span{font-size:3em;display:block}
+.dragitem{position:absolute;font-size:84px;line-height:1;cursor:grab;touch-action:none;z-index:4;filter:drop-shadow(0 6px 4px rgba(0,0,0,.2))}
+.dragitem.dragging{cursor:grabbing;transform:scale(1.15)}
+.mailbox{position:absolute;right:9%;bottom:16%;font-size:120px;line-height:1;text-align:center}
+.mailbox.hot{animation:pulse .6s infinite}
+.mailbox small{display:block;font-size:18px;font-weight:900}
+/* keyboard practice */
+.kwrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.kscreen{width:100%;background:#1d2140;border-radius:16px;padding:16px 20px;min-height:96px;color:#fff;font-size:2em;font-weight:800;word-break:break-all;line-height:1.25}
+.kscreen .caret{display:inline-block;width:4px;height:1em;background:#ffd23f;vertical-align:-4px;animation:blink 1s infinite;margin-left:2px}
+.kin{width:100%;font-size:1.25em;font-weight:800;padding:14px 16px;border-radius:14px;border:4px solid var(--c);font-family:inherit}
+.okb{display:flex;flex-direction:column;gap:6px;width:100%}
+.okb .row{display:flex;gap:6px;justify-content:center}
+.okb button{flex:1 1 0;max-width:62px;min-width:0;height:54px;font-size:1.05em;font-weight:900;border:2px solid #b8bdd4;border-bottom-width:5px;background:#fff;border-radius:10px;cursor:pointer;color:var(--ink);padding:0}
+.okb button.wide{max-width:150px;flex:2 1 0;font-size:.8em}
+.okb button.space{max-width:340px;flex:6 1 0;font-size:.8em}
+.okb button.lit,.okb button:active{background:#ffd23f;border-color:#e0a800}
+.hello{font-size:1.5em;font-weight:900;color:var(--good);min-height:1.5em;text-align:center}
+/* window practice */
+.desk{position:relative;width:100%;height:400px;max-height:56vh;min-height:300px;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#7fd1ff,#a9e4ff 55%,#7fd38a 56%,#5cbf6c)}
+.dicon{position:absolute;left:18px;top:18px;width:96px;text-align:center;font-weight:900;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.5);cursor:pointer;border-radius:12px;padding:6px;border:3px solid transparent;background:none;font-size:.85em}
+.dicon .di{font-size:54px;display:block;line-height:1.1;text-shadow:none}
+.dicon.sel{background:rgba(255,255,255,.3);border-color:#fff}
+.win{position:absolute;left:max(130px,24%);top:10%;width:calc(96% - max(130px,24%));height:68%;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;transition:all .35s cubic-bezier(.3,1.2,.5,1);overflow:hidden}
+.win.max{left:0;top:0;width:100%;height:calc(100% - 52px);border-radius:0}
+.win.min{transform:translate(-40%,120%) scale(.1);opacity:0;pointer-events:none}
+.win.gone{transform:scale(.6);opacity:0;pointer-events:none}
+.win .tb{display:flex;align-items:center;background:#3f51b5;color:#fff;font-weight:900;padding-left:14px;min-height:50px}
+.win .tb span{flex:1}
+.win .tb button{width:58px;height:50px;border:none;background:transparent;color:#fff;font-size:1.3em;font-weight:900;cursor:pointer}
+.win .tb button:hover{background:rgba(255,255,255,.25)}
+.win .tb button.x:hover{background:#e0344f}
+.win .wb{padding:16px 20px;font-size:1.15em;line-height:1.5}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:52px;background:rgba(20,22,45,.88);display:flex;align-items:center;gap:8px;padding:0 10px}
+.taskbar .start{width:40px;height:40px;border-radius:10px;background:#2f80ed;display:grid;place-items:center;color:#fff;font-weight:900}
+.taskbar .tbapp{height:40px;border-radius:10px;border:none;background:rgba(255,255,255,.18);color:#fff;font-weight:900;padding:0 14px;cursor:pointer;font-size:.9em}
+.taskbar .tbapp.glow{background:#ffb020;color:#1d2140;animation:pulse 1s infinite}
+.taskbar .tbapp[hidden]{display:none}
+.taskbar .clock{margin-left:auto;color:#fff;font-weight:800}
+.checks{list-style:none;padding:0;margin:10px 0 0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-weight:800;font-size:.95em}
+.checks li::before{content:'⬜ '}
+.checks li.done{color:var(--good)}
+.checks li.done::before{content:'✅ '}
+/* URL parts */
+.urlbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#f1f3f9;border:4px solid #c9cfe2;border-radius:999px;padding:12px 22px;font-size:1.6em;font-weight:900;width:100%;justify-content:center}
+.urlbar button{font:inherit;border:none;border-radius:12px;padding:4px 6px;cursor:pointer;color:#fff}
+.urlbar button.cur{outline:4px solid #1d2140;outline-offset:2px}
+.urlinfo{margin-top:20px;background:#fff;border-radius:18px;border:4px solid var(--line);padding:18px 20px;font-size:1.15em;line-height:1.45;min-height:150px;width:100%}
+.urlinfo b{font-size:1.2em}
+/* search mock */
+.mock{width:100%;background:#fff;border-radius:18px;border:3px solid #d6dbea;overflow:hidden}
+.mock .mtop{background:#eef1f8;padding:10px 14px;display:flex;gap:8px;align-items:center}
+.mock .mtop i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.mock .maddr{flex:1;background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;color:#4f5578;font-size:.8em}
+.mock .mbody{padding:18px 22px;min-height:330px}
+.logo{font-size:2.2em;font-weight:900;text-align:center;letter-spacing:.02em}
+.sbox{display:flex;gap:8px;margin:12px auto 18px;max-width:560px}
+.sbox .sin{flex:1;border:3px solid #c9cfe2;border-radius:999px;padding:12px 20px;font-size:1.15em;font-weight:700;min-height:54px}
+.sbox .sgo{border:none;border-radius:999px;background:#2f80ed;color:#fff;font-weight:900;padding:0 20px;font-size:1em}
+.sbox .sgo.press{transform:scale(.9);background:#1b5fc0}
+.res{margin:10px 0 14px;animation:fadeUp .5s both}
+.res .rt{color:#1a47c9;font-size:1.15em;font-weight:800;text-decoration:underline}
+.res .ru{color:#18794e;font-size:.85em;font-weight:700}
+.res .ad{background:#fff3c4;border:2px solid #e3b100;color:#7a5b00;border-radius:6px;font-size:.75em;padding:1px 6px;margin-right:6px;font-weight:900}
+/* password */
+.pw{width:100%;text-align:center}
+.pw svg{width:120px;height:120px}
+.meter{display:flex;gap:6px;margin:12px 0 6px}
+.meter i{flex:1;height:22px;border-radius:8px;background:#e6e8f0;transition:background .3s}
+.verdict{font-size:1.4em;font-weight:900;min-height:1.4em}
+.pwchk{list-style:none;padding:0;margin:12px 0 0;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-weight:800;font-size:.95em}
+.pwchk li::before{content:'⬜ '}.pwchk li.ok::before{content:'✅ '}
+.pwlock .shk{transition:transform .4s}
+.pwlock.closed .shk{transform:translateY(14px)}
+/* scam email */
+.email{width:100%;background:#fff;border-radius:16px;border:3px solid #d6dbea;text-align:left;font-size:1.02em;overflow:hidden}
+.email .eh{background:#eef1f8;padding:12px 16px;line-height:1.6}
+.email .eb{padding:14px 18px;line-height:1.7}
+.flag{cursor:pointer;border-radius:6px;padding:1px 3px;transition:background .2s;border-bottom:3px dotted transparent}
+.flag:hover{background:#fff1c9}
+.flag.found{background:#ffd9df;border-bottom-color:var(--bad);outline:3px solid var(--bad)}
+.fakebtn{display:inline-block;background:#2f80ed;color:#fff;font-weight:900;padding:8px 16px;border-radius:10px;margin:6px 0}
+.fakebtn.flag.found{background:var(--bad)}
+.flaginfo{margin-top:12px;font-weight:800;font-size:1.05em;min-height:3em;text-align:left;width:100%;line-height:1.4}
+.flaginfo .ct{color:var(--c);font-size:1.15em}
+/* safe or scam game */
+.game{width:100%;text-align:center;padding:6px}
+.scard{background:linear-gradient(135deg,#fff,#fdf1f4);border:4px solid var(--line);border-radius:22px;padding:22px 20px;font-size:1.35em;font-weight:800;line-height:1.35;min-height:160px;display:flex;align-items:center;justify-content:center;animation:pop .4s both}
+.scard .sic{font-size:2em;margin-right:14px}
+.gbtns{display:flex;gap:14px;justify-content:center;margin-top:16px}
+.gbtns button{flex:1;max-width:240px;font-size:1.3em;font-weight:900;padding:16px;border-radius:18px;border:none;cursor:pointer;color:#fff}
+.gsafe{background:#21b65a;box-shadow:0 5px 0 #168a42}.gscam{background:#e0344f;box-shadow:0 5px 0 #a3182e}
+.gscore{font-weight:900;color:var(--muted);margin-bottom:10px}
+.addr{display:flex;flex-direction:column;gap:12px;width:100%}
+.addr .row{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px 14px}
+.addr code{font-family:Consolas,'Courier New',monospace;font-weight:700;font-size:1.05em;word-break:break-all;color:#1d2140}
+.addr .ab{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.addr .ab button{font-weight:900;font-size:.95em;border-radius:12px;border:3px solid var(--line);background:#fff;padding:8px 14px;cursor:pointer}
+.addr .ab .r{font-weight:800;font-size:.95em}
+/* recap + certificate */
+.recap{list-style:none;padding:0;margin:0;width:100%;display:grid;gap:10px}
+.recap li{display:flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:800;font-size:1.05em;animation:slideIn .5s both}
+.recap li i{font-style:normal;font-size:1.6em;animation:pop .5s both}
+.slide.wide{grid-template-columns:2.3fr 1fr}
+/* certificate: an A4-landscape sheet whose text scales with its width (cqw) */
+.cert{width:100%;container-type:inline-size;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cpaper{position:relative;aspect-ratio:1.414/1;width:100%;background:
+  radial-gradient(ellipse at center,#fffdf6 0 55%,#fbf1d9 100%);
+  border:1.6cqw solid #1d2a5b;outline:.35cqw solid #c9a227;outline-offset:-2.3cqw;box-shadow:0 10px 30px rgba(29,42,91,.25);
+  display:flex;color:#1d2a5b;font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+.cpaper::before{content:'';position:absolute;inset:3.4cqw;border:.18cqw solid #c9a227;pointer-events:none}
+.cpaper::after{content:'🏆';position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:34cqw;opacity:.045;pointer-events:none}
+.corner{position:absolute;width:10cqw;height:10cqw;z-index:1}
+.corner.tl{left:2.6cqw;top:2.6cqw}
+.corner.tr{right:2.6cqw;top:2.6cqw;transform:scaleX(-1)}
+.corner.bl{left:2.6cqw;bottom:2.6cqw;transform:scaleY(-1)}
+.corner.br{right:2.6cqw;bottom:2.6cqw;transform:scale(-1)}
+.cin{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4.5cqw 9cqw 3.5cqw}
+.cstars{color:#c9a227;font-size:2.2cqw;letter-spacing:1.2cqw}
+.cert h2{font-family:Cinzel,Georgia,serif;font-size:7.2cqw;line-height:1;margin:.4cqw 0 0;font-weight:900;letter-spacing:.5cqw;
+  background:linear-gradient(180deg,#e6c24a,#a8801a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.csub{display:flex;align-items:center;gap:1.6cqw;font-family:Cinzel,Georgia,serif;font-size:2.4cqw;letter-spacing:.6cqw;text-transform:uppercase;font-weight:700;margin-top:.6cqw}
+.csub span{display:block;width:9cqw;height:.25cqw;background:linear-gradient(90deg,transparent,#c9a227,transparent)}
+.cthis{font-size:2cqw;font-style:italic;margin:2.4cqw 0 0;color:#4a5375}
+.cert .nm{font-family:'Great Vibes','Brush Script MT',cursive;font-size:7.5cqw;line-height:1.15;color:#1d2a5b;border-bottom:.25cqw solid #c9a227;min-width:55%;padding:0 3cqw;margin:.4cqw 0 1cqw;animation:fadeUp .8s both}
+.cfor{font-size:1.75cqw;line-height:1.5;margin:0;color:#2d3760}
+.cfor b{color:#a8801a}
+.cicons{display:flex;gap:2cqw;font-size:2.6cqw;margin:1.4cqw 0 .6cqw}
+.cicons span{width:4.6cqw;height:4.6cqw;border-radius:50%;display:grid;place-items:center;background:#fff;border:.2cqw solid #c9a227}
+.cfoot{display:flex;align-items:flex-end;justify-content:space-between;width:100%;margin-top:auto}
+.sig{width:26%;text-align:center}
+.sig .line{border-bottom:.2cqw solid #1d2a5b;font-size:2cqw;padding-bottom:.4cqw;min-height:3cqw;font-weight:700}
+.sig .line.script{font-family:'Great Vibes','Brush Script MT',cursive;font-size:3.4cqw;font-weight:400}
+.sig span{display:block;font-family:Cinzel,Georgia,serif;font-size:1.4cqw;letter-spacing:.3cqw;margin-top:.6cqw;text-transform:uppercase;color:#4a5375}
+.sealsvg{width:14cqw;height:auto;margin-bottom:-1.5cqw;animation:bounceIn 1s .3s both;filter:drop-shadow(0 .4cqw .5cqw rgba(0,0,0,.25))}
+.certctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%;margin-top:12px}
+.certctl input{flex:1;min-width:200px;font-size:1.1em;font-weight:800;padding:12px 14px;border-radius:14px;border:4px solid var(--c);font-family:inherit}
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+ .slide,.slide.wide{grid-template-columns:1fr;gap:16px}
+ .txt h1{font-size:1.75em}
+ .slide.hero .txt h1{font-size:2.1em}
+ .tbtn span{display:none}
+ .nav{padding:12px 16px;font-size:1em}
+ .chap h1{font-size:2.1em}.chap .bigicon{font-size:4.5em}
+ .checks,.pwchk{grid-template-columns:1fr}
+ body{font-size:calc(18px * var(--fs))}
+}
+@page{size:landscape;margin:0}
+@media print{
+ header,footer,.txt,.certctl,#menu,.confetti{display:none!important}
+ html,body{height:100%;margin:0;background:#fff!important;overflow:hidden}
+ main,.slide,.art{display:block!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:none!important;animation:none!important;min-height:0!important}
+ *{animation:none!important}
+ .cert{position:fixed;inset:0;width:100vw;height:100vh;display:flex}
+ .cpaper{aspect-ratio:auto;width:100%;height:100%;box-shadow:none}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <button id="menuBtn" class="tbtn" aria-label="Show all slides">☰ <span>All slides</span></button>
+  <div id="chap"></div>
+  <div class="tools">
+    <button id="say" class="tbtn" aria-label="Read this slide out loud">🔊 <span>Read to me</span></button>
+    <button id="smaller" class="tbtn" aria-label="Make words smaller">A−</button>
+    <button id="bigger" class="tbtn" aria-label="Make words bigger">A+</button>
+  </div>
+</header>
+<main id="stage"></main>
+<footer>
+  <button id="prev" class="nav">◀ Back</button>
+  <div id="prog"><div id="track"><div id="bar"></div></div><div id="count"></div></div>
+  <button id="next" class="nav go">Next ▶</button>
+</footer>
+<div id="menu" hidden><div class="panel" id="mpanel"></div></div>
+<script>
+/* Computer Literacy - presentation engine */
+const CH = [
+  {n:'Welcome', c:'#7c4dff', icon:'👋'},
+  {n:'What is a computer?', c:'#2f80ed', icon:'💡'},
+  {n:'Meet the parts', c:'#ff8a00', icon:'🖥️'},
+  {n:'How it works inside', c:'#00a3a3', icon:'⚙️'},
+  {n:'Using a computer', c:'#23a455', icon:'🖱️'},
+  {n:'The internet', c:'#3f51b5', icon:'🌍'},
+  {n:'Staying safe online', c:'#e53965', icon:'🛡️'},
+  {n:'You did it!', c:'#e09b00', icon:'🏆'}
+];
+const S = [];
+function add(o){ S.push(o); }
+function chap(ch, text, items){ S.push({ch, lay:'chap', title:CH[ch].n, text, items}); }
+
+const $ = s => document.querySelector(s);
+let cur = 0, timers = [], alive = 0;
+const KEY = 'computer-literacy-v1';
+
+const ctx = {
+  every(f, ms){ const t = setInterval(f, ms); timers.push(() => clearInterval(t)); return t; },
+  after(f, ms){ const t = setTimeout(f, ms); timers.push(() => clearTimeout(t)); return t; },
+  on(el, ev, f, o){ el.addEventListener(ev, f, o); timers.push(() => el.removeEventListener(ev, f, o)); },
+  raf(f){ const id = alive; const loop = t => { if (id !== alive) return; if (f(t) !== false) requestAnimationFrame(loop); }; requestAnimationFrame(loop); },
+  alive(){ return alive; }
+};
+
+function confetti(el, n = 60){
+  const cols = ['#7c4dff','#2f80ed','#00a3a3','#23a455','#ff8a00','#e53965','#ffd23f'];
+  for (let i = 0; i < n; i++){
+    const d = document.createElement('div');
+    d.className = 'confetti';
+    d.style.left = Math.random()*100 + '%';
+    d.style.background = cols[i % cols.length];
+    d.style.animationDelay = (Math.random()*0.6) + 's';
+    d.style.animationDuration = (2 + Math.random()*1.4) + 's';
+    el.appendChild(d);
+    setTimeout(() => d.remove(), 4200);
+  }
+}
+
+/* quiz helper: returns {art, init} */
+function quiz(q, opts, ok, why){
+  return {
+    art: `<div class="quiz"><div class="qq">${q}</div><div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`,
+    init(el){
+      const fb = el.querySelector('.fb');
+      el.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+        if (+b.dataset.i === ok){
+          el.querySelectorAll('.opt').forEach(x => x.classList.remove('wrong'));
+          b.classList.add('right'); fb.className = 'fb good'; fb.innerHTML = '🎉 Yes! ' + why; confetti(el);
+        } else {
+          b.classList.add('wrong'); fb.className = 'fb bad'; fb.innerHTML = 'Not quite. Try another one, you can do it!';
+        }
+      });
+    }
+  };
+}
+
+function bubbles(){
+  let h = '';
+  for (let i = 0; i < 7; i++){
+    const s = 40 + (i*37) % 120;
+    h += `<span class="bub" style="width:${s}px;height:${s}px;left:${(i*16+5)%95}%;top:${(i*29+8)%85}%;animation-delay:-${i}s"></span>`;
+  }
+  return h;
+}
+
+function render(n, dir = 1){
+  timers.forEach(f => f()); timers = []; alive++;
+  stopSpeak();
+  cur = Math.max(0, Math.min(S.length - 1, n));
+  const s = S[cur], c = CH[s.ch];
+  document.documentElement.style.setProperty('--c', c.c);
+  $('#chap').innerHTML = `${c.icon} ${s.ch && s.ch < 7 ? 'Chapter ' + s.ch + ': ' : ''}${c.n}`;
+  let h;
+  if (s.lay === 'chap'){
+    h = `<section class="slide chap ${dir < 0 ? 'back' : ''}">${bubbles()}<div class="bigicon">${c.icon}</div><div class="cnum">Chapter ${s.ch}</div><h1>${s.title}</h1><p>${s.text}</p>${s.items ? `<ul class="clist">${s.items.map((x,i)=>`<li style="animation-delay:${0.5 + i*0.15}s">${x}</li>`).join('')}</ul>` : ''}</section>`;
+  } else {
+    const art = typeof s.art === 'function' ? s.art() : (s.art || '');
+    h = `<section class="slide ${s.lay || ''} ${dir < 0 ? 'back' : ''}"><div class="art">${art}</div><div class="txt"><span class="kick">${c.icon} ${c.n}</span><h1>${s.title}</h1><div class="body">${s.text || ''}</div>${s.tip ? `<div class="tip"><span class="tl">${s.tipT || '💡 Good to know'}</span>${s.tip}</div>` : ''}</div></section>`;
+  }
+  $('#stage').innerHTML = h;
+  if (s.init){ try { s.init($('#stage .art') || $('#stage'), ctx); } catch (e){ console.error(e); } }
+  $('#prev').disabled = cur === 0;
+  $('#next').textContent = cur === S.length - 1 ? 'Start again ↺' : 'Next ▶';
+  $('#bar').style.width = ((cur + 1) / S.length * 100) + '%';
+  $('#count').textContent = `Slide ${cur + 1} of ${S.length}`;
+  try { localStorage.setItem(KEY, cur); } catch (e){}
+  try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e){}
+  window.scrollTo(0, 0);
+}
+function go(n){ render(n, n >= cur ? 1 : -1); }
+function next(){ if (cur === S.length - 1) go(0); else go(cur + 1); }
+function prev(){ if (cur > 0) go(cur - 1); }
+
+/* read aloud */
+function stopSpeak(){
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const b = $('#say'); if (b) b.classList.remove('on');
+}
+function speak(){
+  if (!('speechSynthesis' in window)) return;
+  if (speechSynthesis.speaking){ stopSpeak(); return; }
+  const parts = [...document.querySelectorAll('#stage h1, #stage .body, #stage .tip, #stage .chap p, #stage .clist li, #stage .qq')].map(e => e.innerText);
+  const t = parts.join('. ').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu, '').replace(/[◀▶↵⌫⇧]/g, '');
+  const u = new SpeechSynthesisUtterance(t);
+  u.rate = 0.88; u.lang = 'en-US';
+  u.onend = () => $('#say').classList.remove('on');
+  speechSynthesis.speak(u);
+  $('#say').classList.add('on');
+}
+
+/* menu */
+function buildMenu(){
+  let h = `<button class="bigbtn alt" id="mclose" style="float:right;margin:0">✕ Close</button><h2>All slides</h2>`;
+  let last = -1;
+  S.forEach((s, i) => {
+    if (s.ch !== last){ last = s.ch; h += `<div class="mch" style="background:${CH[s.ch].c}">${CH[s.ch].icon} ${CH[s.ch].n}</div>`; }
+    h += `<button class="mi ${i === cur ? 'cur' : ''}" data-i="${i}">${i + 1}. ${s.lay === 'chap' ? 'Chapter start' : s.title}</button>`;
+  });
+  $('#mpanel').innerHTML = h;
+  $('#mclose').onclick = closeMenu;
+  $('#mpanel').querySelectorAll('.mi').forEach(b => b.onclick = () => { closeMenu(); go(+b.dataset.i); });
+}
+function openMenu(){ buildMenu(); $('#menu').hidden = false; const c = $('#mpanel .cur'); if (c) c.scrollIntoView({block:'center'}); }
+function closeMenu(){ $('#menu').hidden = true; }
+
+function setFs(v){
+  v = Math.max(0.8, Math.min(1.6, Math.round(v * 10) / 10));
+  document.documentElement.style.setProperty('--fs', v);
+  try { localStorage.setItem(KEY + '-fs', v); } catch (e){}
+}
+
+function start(){
+  $('#next').onclick = next;
+  $('#prev').onclick = prev;
+  $('#menuBtn').onclick = openMenu;
+  $('#menu').onclick = e => { if (e.target.id === 'menu') closeMenu(); };
+  if (!('speechSynthesis' in window)) $('#say').style.display = 'none';
+  $('#say').onclick = speak;
+  let fs = 1;
+  try { fs = parseFloat(localStorage.getItem(KEY + '-fs')) || 1; } catch (e){}
+  setFs(fs);
+  $('#bigger').onclick = () => setFs(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) + 0.1);
+  $('#smaller').onclick = () => setFs(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) - 0.1);
+  document.addEventListener('keydown', e => {
+    const t = e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA') return;
+    if (e.key === 'Escape') closeMenu();
+    if (!$('#menu').hidden) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
+  });
+  let n = 0;
+  const m = location.hash.match(/^#(\d+)$/);
+  if (m) n = +m[1] - 1;
+  else { try { n = +(localStorage.getItem(KEY) || 0); } catch (e){} }
+  render(n);
+}
+
+</script>
+<script>
+/* Computer Literacy - drawing kit (returns SVG strings) */
+let MK = new Set();
+function SVG(c, vb = '0 0 800 500'){
+  const m = [...MK].map(col => `<marker id="ah${col.replace('#','')}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`).join('');
+  MK = new Set();
+  return `<svg class="scene" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg"><defs>${m}</defs>${c}</svg>`;
+}
+/* placement + animation wrappers */
+const T = (x, y, c, s = 1) => `<g transform="translate(${x} ${y})${s !== 1 ? ` scale(${s})` : ''}">${c}</g>`;
+const A = (cls, dl, c) => `<g class="${cls}" style="animation-delay:${dl}s">${c}</g>`;
+const P = (x, y, s, cls, dl, c) => T(x, y, A(cls, dl, c), s);
+/* text */
+function tx(x, y, t, o = {}){
+  const halo = o.halo ? ` paint-order="stroke" stroke="#fff" stroke-width="${o.halo}" stroke-linejoin="round"` : '';
+  const cls = o.cls ? ` class="${o.cls}"` : '';
+  const st = o.dl != null ? ` style="animation-delay:${o.dl}s"` : '';
+  return `<text x="${x}" y="${y}" font-size="${o.fs || 22}" font-weight="${o.w || 800}" fill="${o.c || '#1d2140'}" text-anchor="${o.a || 'middle'}"${halo}${cls}${st}>${t}</text>`;
+}
+/* pill label */
+function lab(x, y, t, col = '#1d2140', dl = 0, fs = 20){
+  const w = t.length * fs * 0.56 + 26, h = fs + 18;
+  return P(x, y, 1, 'pop', dl, `<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${col}" stroke="#fff" stroke-width="3"/><text x="0" y="${fs*0.36}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#fff">${t}</text>`);
+}
+function arrow(x1, y1, x2, y2, col = '#1d2140', dl = 0, w = 5){
+  MK.add(col);
+  return A('fade', dl, `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" marker-end="url(#ah${col.replace('#','')})"/>`);
+}
+function curve(d, col = '#1d2140', dl = 0, w = 5){
+  MK.add(col);
+  return A('fade', dl, `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" marker-end="url(#ah${col.replace('#','')})"/>`);
+}
+/* something that travels along a path, forever */
+function mover(d, dur, begin, c){
+  return `<g opacity="0"><set attributeName="opacity" to="1" begin="${begin}s"/><animateMotion path="${d}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/>${c}</g>`;
+}
+const dot = (col = '#ffb020', r = 8) => `<circle r="${r}" fill="${col}" stroke="#fff" stroke-width="3"/>`;
+/* emoji bubble */
+function bub(x, y, e, col, dl = 0, r = 38){
+  return P(x, y, 1, 'pop', dl, A('float', -((x + y) % 30) / 10, `<circle r="${r}" fill="${col}" stroke="#fff" stroke-width="4"/><text dominant-baseline="central" text-anchor="middle" font-size="${r * 0.95}" y="2">${e}</text>`));
+}
+const emo = (x, y, e, fs = 40) => `<text x="${x}" y="${y}" dominant-baseline="central" text-anchor="middle" font-size="${fs}">${e}</text>`;
+function rings(x, y, r, col, n = 3, w = 5, dur = 2.1){
+  let s = '';
+  for (let i = 0; i < n; i++) s += `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" class="wave" style="animation-delay:${(i * dur / n).toFixed(2)}s;animation-duration:${dur}s"/>`;
+  return s;
+}
+
+const D = {};
+/* ---- screens (content drawn in a given rectangle) ---- */
+D.land = (x = 10, y = 10, w = 200, h = 120) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#8fd3ff"/><circle cx="${x + w * .8}" cy="${y + h * .27}" r="${h * .13}" fill="#ffd23f"/><path d="M${x} ${y + h * .75}Q${x + w * .3} ${y + h * .45} ${x + w * .55} ${y + h * .7}T${x + w} ${y + h * .62}V${y + h}H${x}z" fill="#5cc96b"/><path d="M${x} ${y + h * .87}Q${x + w * .5} ${y + h * .7} ${x + w} ${y + h * .9}V${y + h}H${x}z" fill="#3fae55"/>`;
+D.desk = (x = 10, y = 10, w = 200, h = 120) => {
+  const ic = Math.min(w, h) * .12;
+  let s = D.land(x, y, w, h);
+  ['#ffc94d', '#5d9bff', '#ff7a7a'].forEach((c, i) => { s += `<rect x="${x + w * .04}" y="${y + h * .07 + i * ic * 1.6}" width="${ic}" height="${ic}" rx="${ic * .2}" fill="${c}" stroke="#fff" stroke-width="${ic * .08}"/>`; });
+  const tb = h * .13;
+  s += `<rect x="${x}" y="${y + h - tb}" width="${w}" height="${tb}" fill="#1d2140" opacity=".88"/><circle cx="${x + tb * .8}" cy="${y + h - tb / 2}" r="${tb * .32}" fill="#5d9bff"/>`;
+  return s;
+};
+D.letter = (x = 10, y = 10, w = 200, h = 120) => {
+  let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><text x="${x + 18}" y="${y + 28}" font-size="16" font-weight="800" fill="#1d2140">Dear Sam,</text>`;
+  for (let i = 0; i < 4; i++) s += `<rect x="${x + 18}" y="${y + 42 + i * 17}" width="${w - 36 - (i === 3 ? 70 : 0)}" height="7" rx="3.5" fill="#c9cfe2"/>`;
+  return s + `<text x="${x + w - 20}" y="${y + h - 10}" font-size="18" text-anchor="end">❤️</text>`;
+};
+/* ---- devices (each drawn from its own top-left corner) ---- */
+D.monitor = (scr = '', w = 220, h = 145) => `<rect width="${w}" height="${h}" rx="12" fill="#2d3250"/><rect x="10" y="10" width="${w - 20}" height="${h - 25}" rx="4" fill="#cfefff"/>${scr}<circle cx="${w - 16}" cy="${h - 7.5}" r="3.5" fill="#39e07a"/><path d="M${w / 2 - 15} ${h}h30l8 26h-46z" fill="#4a5070"/><rect x="${w / 2 - 48}" y="${h + 24}" width="96" height="10" rx="5" fill="#4a5070"/>`;
+D.tower = (led = '#39e07a') => {
+  let s = `<rect width="85" height="175" rx="10" fill="#3d4466"/><rect x="8" y="8" width="69" height="159" rx="6" fill="#4b5380"/><rect x="16" y="22" width="53" height="7" rx="3" fill="#2b3050"/><circle cx="42" cy="58" r="13" fill="#2b3050"/><path d="M36 53a8 8 0 1 0 12 0M42 48v8" fill="none" stroke="${led}" stroke-width="3" stroke-linecap="round"/>`;
+  for (let i = 0; i < 6; i++) s += `<rect x="20" y="${100 + i * 9}" width="45" height="4" rx="2" fill="#2b3050"/>`;
+  return s;
+};
+D.kb = (w = 260, h = 30) => {
+  let s = `<rect width="${w}" height="${h}" rx="6" fill="#e8ebf5" stroke="#9aa0bb" stroke-width="2"/>`;
+  const cols = 14, rows = 3, kw = (w - 12) / cols, kh = (h - 8) / rows;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++){
+    if (r === 2 && c > 3 && c < 10){ if (c === 4) s += `<rect x="${6 + 4 * kw + 1}" y="${4 + r * kh + .5}" width="${6 * kw - 2}" height="${kh - 1}" rx="2" fill="#fff" stroke="#c4c8da"/>`; continue; }
+    s += `<rect x="${(6 + c * kw + 1).toFixed(1)}" y="${(4 + r * kh + .5).toFixed(1)}" width="${(kw - 2).toFixed(1)}" height="${(kh - 1).toFixed(1)}" rx="2" fill="#fff" stroke="#c4c8da"/>`;
+  }
+  return s;
+};
+D.mouse = (wheel = '#7c4dff') => `<path d="M25 0C10 0 0 12 0 30v22c0 16 11 28 25 28s25-12 25-28V30C50 12 40 0 25 0z" fill="#f4f5fb" stroke="#8a90b0" stroke-width="2.5"/><path d="M25 0v30M0 30h50" stroke="#8a90b0" stroke-width="2"/><rect x="21" y="8" width="8" height="15" rx="4" fill="${wheel}"/>`;
+D.speaker = () => `<rect width="56" height="100" rx="10" fill="#3d4466"/><circle cx="28" cy="28" r="13" fill="#262b45"/><circle cx="28" cy="28" r="5" fill="#8a90b0"/><circle cx="28" cy="69" r="19" fill="#262b45"/><circle cx="28" cy="69" r="8" fill="#8a90b0"/>`;
+D.laptop = (scr = '') => {
+  let s = `<g class="lidg"><rect width="200" height="132" rx="10" fill="#2d3250"/><rect x="8" y="9" width="184" height="114" rx="3" fill="#cfefff"/>${scr}<circle cx="100" cy="4.5" r="2.2" fill="#8a90b0"/></g>`;
+  s += `<path d="M0 132H200L224 172H-24z" fill="#d3d7e6" stroke="#aab0c6" stroke-width="1.5"/>`;
+  for (let r = 0; r < 3; r++){
+    const y = 135 + r * 6.5, x0 = -2 - r * 3.5, x1 = 202 + r * 3.5, n = 14, kw = (x1 - x0) / n;
+    for (let c = 0; c < n; c++) s += `<rect x="${(x0 + c * kw + .8).toFixed(1)}" y="${y}" width="${(kw - 1.6).toFixed(1)}" height="5" rx="1" fill="#fff"/>`;
+  }
+  s += `<rect x="78" y="156" width="44" height="12" rx="2.5" fill="#bfc4d6" stroke="#9aa0bb"/><rect x="-24" y="172" width="248" height="7" rx="3.5" fill="#aab0c6"/>`;
+  return s;
+};
+D.phone = (scr = '') => `<rect width="64" height="120" rx="12" fill="#2d3250"/><rect x="5" y="12" width="54" height="94" rx="3" fill="#cfefff"/>${scr}<circle cx="32" cy="113" r="3.5" fill="#555c80"/><rect x="24" y="5" width="16" height="3" rx="1.5" fill="#555c80"/>`;
+D.tablet = (scr = '') => `<rect width="130" height="170" rx="14" fill="#2d3250"/><rect x="9" y="12" width="112" height="146" rx="4" fill="#cfefff"/>${scr}<circle cx="65" cy="6.5" r="2.2" fill="#8a90b0"/>`;
+D.printer = () => `<rect x="18" y="0" width="84" height="30" fill="#fff" stroke="#aab0c6" stroke-width="2"/><rect y="22" width="120" height="58" rx="10" fill="#d9dcea" stroke="#8a90b0" stroke-width="2.5"/><rect x="16" y="58" width="88" height="7" rx="3.5" fill="#555c80"/><circle cx="102" cy="38" r="4" fill="#39e07a"/><circle cx="88" cy="38" r="4" fill="#ffb020"/>`;
+D.webcam = () => `<circle cx="20" cy="18" r="18" fill="#2d3250"/><circle cx="20" cy="18" r="9" fill="#5d6bff"/><circle cx="20" cy="18" r="4" fill="#111"/><circle cx="34" cy="5" r="3.5" fill="#ff4d6d" class="blink"/><path d="M12 36h16l4 10H8z" fill="#2d3250"/>`;
+D.headphones = () => `<path d="M12 62V48a38 38 0 0 1 76 0v14" fill="none" stroke="#3d4466" stroke-width="9" stroke-linecap="round"/><rect x="0" y="50" width="24" height="40" rx="10" fill="#ff7a59"/><rect x="76" y="50" width="24" height="40" rx="10" fill="#ff7a59"/>`;
+D.mic = () => `<rect x="12" width="26" height="44" rx="13" fill="#3d4466"/><path d="M17 12h16M17 20h16M17 28h16" stroke="#8a90b0" stroke-width="2"/><path d="M4 28a21 21 0 0 0 42 0" fill="none" stroke="#3d4466" stroke-width="4"/><path d="M25 50v14M12 65h26" stroke="#3d4466" stroke-width="4" stroke-linecap="round"/>`;
+D.usb = () => `<rect x="0" y="0" width="70" height="30" rx="6" fill="#ff8a00"/><rect x="70" y="5" width="26" height="20" fill="#c9cede" stroke="#8a90b0" stroke-width="1.5"/><rect x="78" y="10" width="5" height="4" fill="#555c80"/><rect x="86" y="10" width="5" height="4" fill="#555c80"/><circle cx="14" cy="15" r="5" fill="#fff" opacity=".6"/>`;
+D.router = () => {
+  let s = `<path d="M22 32L12 0M108 32l10-32" stroke="#3d4466" stroke-width="7" stroke-linecap="round"/><rect y="28" width="130" height="42" rx="11" fill="#3d4466"/>`;
+  for (let i = 0; i < 4; i++) s += `<circle cx="${32 + i * 22}" cy="49" r="5" fill="${i === 3 ? '#ffb020' : '#39e07a'}" class="blink" style="animation-delay:${i * .23}s;animation-duration:${.7 + i * .2}s"/>`;
+  return s;
+};
+D.table = (w = 600) => `<path d="M30 0H${w - 30}L${w} 50H0z" fill="#d9a06e"/><rect y="50" width="${w}" height="16" rx="3" fill="#a8703f"/><rect x="22" y="66" width="16" height="110" fill="#8f5f3a"/><rect x="${w - 38}" y="66" width="16" height="110" fill="#8f5f3a"/>`;
+D.house = (roof = '#ff7a59') => `<path d="M-8 52L60 0l68 52z" fill="${roof}"/><rect x="10" y="50" width="100" height="72" fill="#ffe7c2"/><rect x="48" y="80" width="24" height="42" rx="3" fill="#a8703f"/><rect x="20" y="62" width="22" height="20" fill="#8fd3ff" stroke="#fff" stroke-width="2"/><rect x="78" y="62" width="22" height="20" fill="#8fd3ff" stroke="#fff" stroke-width="2"/>`;
+D.rack = () => {
+  let s = `<rect width="80" height="150" rx="6" fill="#2d3250"/>`;
+  for (let i = 0; i < 6; i++){
+    s += `<rect x="8" y="${10 + i * 23}" width="64" height="17" rx="3" fill="#4b5380"/>`;
+    s += `<circle cx="18" cy="${18.5 + i * 23}" r="3" fill="${i % 3 ? '#39e07a' : '#5d9bff'}" class="blink" style="animation-delay:${(i * .31) % 1}s;animation-duration:${.6 + (i % 3) * .3}s"/>`;
+    s += `<rect x="30" y="${16 + i * 23}" width="34" height="4" rx="2" fill="#2b3050"/>`;
+  }
+  return s;
+};
+D.cursor = (s = 1) => `<path transform="scale(${s})" d="M0 0V30L8 22.5L13.5 34L19 31.5L13.5 20.5H24z" fill="#fff" stroke="#1d2140" stroke-width="2.4" stroke-linejoin="round"/>`;
+D.chip = (s = 120, label = 'CPU') => {
+  const h = s / 2; let p = '';
+  for (let i = 0; i < 6; i++){
+    const o = -h + s * (i + .5) / 6;
+    p += `<rect x="${o - 3}" y="${-h - 16}" width="6" height="16" fill="#c0c5d8"/><rect x="${o - 3}" y="${h}" width="6" height="16" fill="#c0c5d8"/><rect x="${-h - 16}" y="${o - 3}" width="16" height="6" fill="#c0c5d8"/><rect x="${h}" y="${o - 3}" width="16" height="6" fill="#c0c5d8"/>`;
+  }
+  return p + `<rect x="${-h}" y="${-h}" width="${s}" height="${s}" rx="12" fill="#2d3250"/><rect x="${-h * .62}" y="${-h * .62}" width="${s * .62}" height="${s * .62}" rx="8" fill="#ffc94d"/><text y="${s * .08}" text-anchor="middle" font-size="${s * .2}" font-weight="900" fill="#2d3250">${label}</text>`;
+};
+D.gear = (r = 40, n = 10, col = '#ffb020') => {
+  let p = '';
+  for (let i = 0; i < n * 2; i++){
+    const a = Math.PI * i / n, rr = i % 2 ? r * .76 : r, d = Math.PI / n * .45;
+    p += `${i ? 'L' : 'M'}${(rr * Math.cos(a - d)).toFixed(1)} ${(rr * Math.sin(a - d)).toFixed(1)}L${(rr * Math.cos(a + d)).toFixed(1)} ${(rr * Math.sin(a + d)).toFixed(1)}`;
+  }
+  return `<path d="${p}z" fill="${col}"/><circle r="${r * .3}" fill="#fff"/>`;
+};
+D.face = (o = {}) => {
+  const skin = o.skin || '#f2c7a0', hair = o.hair || '#6b4a2f', shirt = o.shirt || '#5d9bff';
+  let s = `<path d="M-50 72Q-50 20 0 20Q50 20 50 72z" fill="${shirt}"/><circle cy="-12" r="30" fill="${skin}"/><path d="M-31 -12Q-31 -46 0 -46Q31 -46 31 -12Q25 -33 0 -33Q-25 -33 -31 -12z" fill="${hair}"/><circle cx="-10" cy="-12" r="3.5" fill="#1d2140"/><circle cx="10" cy="-12" r="3.5" fill="#1d2140"/><path d="M-11 2Q0 12 11 2" stroke="#1d2140" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-19" cy="-2" r="4" fill="#ff9aa2" opacity=".6"/><circle cx="19" cy="-2" r="4" fill="#ff9aa2" opacity=".6"/>`;
+  if (o.glasses) s += `<circle cx="-10" cy="-12" r="8" fill="none" stroke="#555c80" stroke-width="2.2"/><circle cx="10" cy="-12" r="8" fill="none" stroke="#555c80" stroke-width="2.2"/><path d="M-2 -12h4" stroke="#555c80" stroke-width="2.2"/>`;
+  return s;
+};
+D.lock = (c = '#ffb020') => `<path class="shk" d="M-18 0v-16a18 18 0 0 1 36 0v16" fill="none" stroke="#5b6080" stroke-width="8"/><rect x="-28" y="-2" width="56" height="46" rx="9" fill="${c}"/><circle cy="16" r="6" fill="#1d2140"/><rect x="-2.5" y="18" width="5" height="12" rx="2" fill="#1d2140"/>`;
+D.shield = (c = '#23a455') => `<path d="M0 -62L52 -42V0C52 36 26 56 0 66C-26 56 -52 36 -52 0V-42z" fill="${c}" stroke="#fff" stroke-width="5"/><path d="M-20 0L-5 15L22 -14" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+D.globe = (r = 110) => `<circle r="${r}" fill="#4aa8ff"/><g transform="scale(${r / 100})"><path d="M-70 -50Q-50 -75 -25 -60Q-20 -40 -35 -25Q-30 -5 -40 10Q-35 40 -45 60Q-60 40 -58 15Q-75 0 -70 -50z" fill="#5cc96b"/><path d="M5 -65Q30 -70 40 -55Q25 -45 30 -30Q50 -20 45 5Q40 35 25 55Q12 40 15 15Q0 0 5 -20Q-5 -40 5 -65z" fill="#5cc96b"/><path d="M50 -60Q80 -50 88 -25Q70 -20 60 -5Q50 -25 45 -40zM55 35Q75 30 80 45Q65 58 52 48z" fill="#5cc96b"/></g><ellipse rx="${r * .45}" ry="${r}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><ellipse rx="${r}" ry="${r * .38}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M${-r} 0H${r}M0 ${-r}V${r}" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><circle r="${r}" fill="none" stroke="#2f80ed" stroke-width="5"/>`;
+D.cloud = (c = '#fff') => `<path d="M-60 22Q-84 22 -84 0Q-84 -24 -57 -24Q-52 -50 -22 -47Q0 -68 26 -50Q58 -58 62 -26Q88 -23 86 2Q84 22 60 22z" fill="${c}" stroke="#9fb7ff" stroke-width="4"/>`;
+D.env = (col = '#ff7a59', w = 60, h = 40) => `<rect width="${w}" height="${h}" rx="5" fill="#fff" stroke="${col}" stroke-width="3.5"/><path d="M2 3L${w / 2} ${h * .58}L${w - 2} 3" fill="none" stroke="${col}" stroke-width="3.5" stroke-linejoin="round"/>`;
+D.wifi = (c = '#2f80ed', s = 1) => `<g transform="scale(${s})" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"><path d="M-30 -10a42 42 0 0 1 60 0"/><path d="M-19 1a27 27 0 0 1 38 0"/><path d="M-8 12a12 12 0 0 1 16 0"/></g><circle cy="${20 * s}" r="${4.5 * s}" fill="${c}"/>`;
+D.folder = (c = '#ffc94d') => `<path d="M0 8Q0 0 8 0H34L42 10H82Q90 10 90 18V62Q90 70 82 70H8Q0 70 0 62z" fill="${c}"/><path d="M0 22H90V62Q90 70 82 70H8Q0 70 0 62z" fill="#ffd970"/>`;
+D.doc = (c = '#5d9bff') => `<path d="M0 0H44L60 16V78H0z" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M44 0V16H60" fill="none" stroke="${c}" stroke-width="3"/><path d="M10 30H50M10 42H50M10 54H38" stroke="#c9cfe2" stroke-width="5" stroke-linecap="round"/>`;
+D.bulb = (i) => `<g class="bulb" data-i="${i}"><g class="rays"><path d="M0 -50V-62M-30 -38L-38 -46M30 -38L38 -46M-36 -8H-48M36 -8H48" stroke="#ffb020" stroke-width="5" stroke-linecap="round"/></g><circle class="glass" cy="-8" r="27" stroke="#9aa0bb" stroke-width="3"/><rect x="-13" y="17" width="26" height="20" rx="4" fill="#8a90b0"/><path d="M-13 23H13M-13 30H13" stroke="#5b6080" stroke-width="2"/></g>`;
+D.trick = () => `<path d="M-30 90Q-34 20 0 18Q34 20 30 90z" fill="#3a3550"/><circle cy="-6" r="24" fill="#f2c7a0"/><path d="M-26 -14H26" stroke="#1d2140" stroke-width="5"/><path d="M-18 -40H18L22 -16H-22z" fill="#1d2140"/><path d="M-36 -16H36" stroke="#1d2140" stroke-width="5" stroke-linecap="round"/><path d="M-22 -8Q-11 -14 0 -8Q11 -14 22 -8L20 0Q11 -4 0 0Q-11 -4 -20 0z" fill="#1d2140"/><path d="M-8 10Q0 6 8 10" stroke="#1d2140" stroke-width="2.5" fill="none"/>`;
+D.giftcard = () => `<rect width="120" height="76" rx="10" fill="#e53965"/><rect x="48" width="16" height="76" fill="#ffd23f"/><rect y="30" width="120" height="14" fill="#ffd23f"/><text x="100" y="66" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">$</text>`;
+D.no = (r = 40) => `<circle r="${r}" fill="none" stroke="#e0344f" stroke-width="${r * .18}"/><path d="M${-r * .7} ${-r * .7}L${r * .7} ${r * .7}" stroke="#e0344f" stroke-width="${r * .18}"/>`;
+D.qwerty = () => {
+  const rows = [[0, 'QWERTYUIOP'.split('').concat(['Back'])], [25, 'ASDFGHJKL'.split('').concat(['Enter'])], [0, ['Shift'].concat('ZXCVBNM'.split(''))]];
+  const W = {Back:112, Enter:130, Shift:110}, nm = {Back:'⌫ Backspace', Enter:'Enter ↵', Shift:'⇧ Shift'};
+  let s = `<rect x="-14" y="-14" width="720" height="262" rx="18" fill="#e8ebf5" stroke="#9aa0bb" stroke-width="3"/>`;
+  rows.forEach(([x0, ks], r) => {
+    let x = x0;
+    ks.forEach(k => {
+      const w = W[k] || 52;
+      s += `<g data-k="${k}"><rect x="${x}" y="${r * 58}" width="${w}" height="52" rx="9" fill="#fff" stroke="#9aa0bb" stroke-width="2"/><text x="${x + w / 2}" y="${r * 58 + 34}" font-size="${w > 52 ? 17 : 24}" font-weight="800" text-anchor="middle" fill="#1d2140">${nm[k] || k}</text></g>`;
+      x += w + 6;
+    });
+  });
+  s += `<g data-k="Space"><rect x="175" y="174" width="340" height="52" rx="9" fill="#fff" stroke="#9aa0bb" stroke-width="2"/><text x="345" y="207" font-size="18" font-weight="800" text-anchor="middle" fill="#1d2140">Space bar</text></g>`;
+  return s;
+};
+
+</script>
+<script>
+/* ===== CHAPTER 0: WELCOME ===== */
+add({ch:0, lay:'hero', title:'Computer Literacy',
+  text:`A friendly, step-by-step course for complete beginners.<br><br>By the end you will know <b>what a computer is</b>, <b>how to use one</b>, and <b>how to use the internet safely</b>.`,
+  tipT:'😊 No experience needed',
+  tip:`Go at your own pace. You cannot break anything here: every button in this course is safe to press.`,
+  art:() => SVG(
+    P(100,325,1,'fade',0,D.table(600)) +
+    P(290,161,1,'drop',.3,D.monitor(D.land() + A('pop',1.5,tx(110,60,'Hello!',{fs:34})) )) +
+    P(600,170,1,'drop',.6,D.tower()) +
+    P(215,262,.8,'drop',.9,D.speaker()) + P(525,262,.8,'drop',.9,D.speaker()) +
+    P(270,346,1,'rise',1.1,D.kb(260,28)) +
+    P(560,343,.42,'rise',1.2,D.mouse()) +
+    bub(110,90,'✉️','#ffd6e0',1.8) + bub(690,80,'📷','#d6f5ff',2) + bub(90,240,'🖼️','#fff0c2',2.2) + bub(740,265,'🌍','#dff7df',2.4) + bub(400,80,'💬','#efe3ff',2.6)
+  )});
+
+add({ch:0, title:'How to use this course',
+  text:`Press the big green <b>Next</b> button to go forward, and <b>Back</b> to go back.<br><br>Press <b>🔊 Read to me</b> at the top to hear a slide read out loud. Press <b>A+</b> to make the words bigger.`,
+  tipT:'⌨️ Keyboard shortcut', tip:`The arrow keys <b>◀ ▶</b> on the keyboard also move between slides.`,
+  art:() => {
+    const cap = (x, y, t) => `<g transform="translate(${x} ${y})"><rect y="8" width="84" height="74" rx="14" fill="#9aa0bb"/><rect width="84" height="74" rx="14" fill="#fff" stroke="#9aa0bb" stroke-width="3"/><text x="42" y="50" font-size="34" font-weight="900" text-anchor="middle" fill="#1d2140">${t}</text></g>`;
+    return SVG(
+      P(60,120,1,'pop',.2,`<rect y="10" width="240" height="100" rx="26" fill="#cfc4ee"/><rect width="240" height="100" rx="26" fill="#ece6fb"/><text x="120" y="64" font-size="40" font-weight="900" fill="#1d2140" text-anchor="middle">◀ Back</text>`) +
+      P(430,120,1,'pop',.4,A('pulse',0,`<rect y="10" width="300" height="100" rx="26" fill="#168a42"/><rect width="300" height="100" rx="26" fill="#21b65a"/><text x="150" y="66" font-size="46" font-weight="900" fill="#fff" text-anchor="middle">Next ▶</text>`)) +
+      `<circle cx="590" cy="175" r="44" fill="none" stroke="#21b65a" stroke-width="7" class="ripple"/>` +
+      `<g transform="translate(580 165)"><g class="mvclick">${D.cursor(1.8)}</g></g>` +
+      P(70,300,1,'rise',.8,cap(0,0,'◀') + cap(100,0,'▶') + tx(92,118,'Arrow keys',{fs:22,c:'#4f5578'})) +
+      bub(420,345,'🔊','#ffe3c2',1.1,48) + tx(420,430,'Read to me',{fs:22,c:'#4f5578',cls:'fade',dl:1.2}) +
+      P(620,345,1,'pop',1.3,`<circle r="48" fill="#e3f0ff" stroke="#fff" stroke-width="4"/><text y="16" font-size="44" font-weight="900" text-anchor="middle" fill="#2f80ed">A+</text>`) + tx(620,430,'Bigger words',{fs:22,c:'#4f5578',cls:'fade',dl:1.4})
+    );
+  }});
+
+add({ch:0, title:'Your learning journey',
+  text:`We will travel through <b>six short chapters</b>, one stop at a time. Every stop has pictures, animations and little practice games.`,
+  tipT:'🧭 Lost?', tip:`Press <b>☰ All slides</b> at the top left to jump to any page.`,
+  art:() => {
+    const pts = [[140,390],[400,390],[660,390],[660,150],[400,150],[140,150]];
+    const ic = ['💡','🖥️','⚙️','🖱️','🌍','🛡️'];
+    const nm = ['What is a computer?','Meet the parts','How it works','Using it','The internet','Staying safe'];
+    const cs = ['#2f80ed','#ff8a00','#00a3a3','#23a455','#3f51b5','#e53965'];
+    const road = 'M140 390H660C780 390 780 150 660 150H140';
+    return SVG(
+      `<path d="${road}" fill="none" stroke="#efe3d0" stroke-width="46" stroke-linecap="round"/><path d="${road}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="18 16" class="fade"/>` +
+      pts.map((p, i) => P(p[0], p[1], 1, 'pop', .4 + i * .35, `<circle r="46" fill="${cs[i]}"/><circle r="37" fill="#fff"/><text dominant-baseline="central" text-anchor="middle" font-size="38" y="2">${ic[i]}</text>`) +
+        tx(p[0], p[1] + (i < 3 ? 76 : -64), (i + 1) + '. ' + nm[i], {fs:22, c:cs[i], cls:'fade', dl:.6 + i * .35, halo:6})).join('') +
+      mover(road, 9, 2.6, `<circle r="15" fill="#ffd23f" stroke="#fff" stroke-width="5"/>`)
+    );
+  }});
+
+/* ===== CHAPTER 1: WHAT IS A COMPUTER ===== */
+chap(1, `Let us start at the very beginning: what <i>is</i> a computer?`, ['A helper machine','Computers all around you','Different kinds','What you can do with one']);
+
+add({ch:1, title:'A computer is a helper machine',
+  text:`A computer is a machine that <b>follows instructions</b>, very, very fast.<br><br>You give it a job, it works on it, and it shows you the answer.`,
+  tipT:'🍳 Think of it like this', tip:`A super-fast kitchen helper. You hand it a recipe, it cooks, and it serves the dish, without ever getting tired.`,
+  art:() => SVG(
+    P(40,120,1,'slL',.2,`<rect width="200" height="110" rx="16" fill="#fff" stroke="#2f80ed" stroke-width="4"/><text x="100" y="72" font-size="46" font-weight="900" text-anchor="middle" fill="#2f80ed">2 + 2 = ?</text>`) +
+    P(42,282,.76,'slL',.4,D.kb(260,40)) +
+    tx(140,375,'1. You give it a job',{fs:21,c:'#2f80ed',cls:'fade',dl:.6}) +
+    arrow(252,185,318,185,'#2f80ed',.9) + mover('M252 185H318',1.2,1,dot('#2f80ed',7)) +
+    P(375,175,1,'pop',1.1,A('spin',0,D.gear(52,11,'#ffb020'))) +
+    P(445,245,1,'pop',1.2,A('spinr',0,D.gear(34,8,'#ff8a00'))) +
+    tx(410,375,'2. It works it out',{fs:21,c:'#ff8a00',cls:'fade',dl:1.4}) +
+    arrow(492,185,548,185,'#23a455',1.6) + mover('M492 185H548',1.2,1.7,dot('#23a455',7)) +
+    P(555,110,1,'pop',1.8,D.monitor(`<rect x="10" y="10" width="200" height="120" fill="#e9fff1"/>` + A('pulse',0,tx(110,100,'4',{fs:84,c:'#23a455',w:900})))) +
+    tx(665,375,'3. It shows you',{fs:21,c:'#23a455',cls:'fade',dl:2}) +
+    P(400,450,1,'fade',2.4,tx(0,0,'In → Think → Out',{fs:30,c:'#1d2140',w:900}))
+  )});
+
+add({ch:1, title:'Computers are all around you',
+  text:`You probably use computers every day without knowing it! Many things have a <b>tiny computer</b> hidden inside.`,
+  tipT:'🔎 Look around', tip:`A phone, a TV remote, a car, a microwave, a cash machine: each one has a small computer following instructions.`,
+  art:() => {
+    const it = [[400,70,'📱','Phone'],[625,150,'📺','TV'],[625,350,'🚗','Car'],[400,412,'🏧','Cash machine'],[175,350,'⌚','Watch'],[175,150,'🎮','Games']];
+    const cs = ['#d6f5ff','#ffe3c2','#dff7df','#efe3ff','#ffd6e0','#fff0c2'];
+    return SVG(
+      it.map((p, i) => `<line x1="400" y1="250" x2="${p[0]}" y2="${p[1]}" stroke="#c9d7f0" stroke-width="5" class="dash"/>` + mover(`M400 250L${p[0]} ${p[1]}`, 1.8, i * .3, dot('#2f80ed', 6))).join('') +
+      P(400,250,1,'pop',.1,A('pulse',0,D.chip(100,'chip'))) +
+      it.map((p, i) => bub(p[0], p[1], p[2], cs[i], .5 + i * .2, 42) + tx(p[0], p[1] + 66, p[3], {fs:20, cls:'fade', dl:.7 + i * .2, halo:6})).join('')
+    );
+  }});
+
+add({ch:1, title:'Kinds of computers',
+  text:`Computers come in many shapes and sizes. Big or small, they all do the <b>same basic jobs</b>.`,
+  tipT:'🤝 Good news', tip:`Once you learn one, the others feel familiar. The ideas in this course work on all of them.`,
+  art:() => SVG(
+    `<rect x="0" y="382" width="800" height="6" rx="3" fill="#efe3d0"/>` +
+    P(30,247,.75,'drop',.2,D.monitor(D.desk())) + P(200,262,.68,'drop',.35,D.tower()) +
+    P(312,240,.9,'drop',.6,D.laptop(D.desk(8,9,184,114))) +
+    P(545,246,.8,'drop',.9,D.tablet(D.desk(9,12,112,146))) +
+    P(690,284,.8,'drop',1.2,D.phone(D.desk(5,12,54,94))) +
+    tx(140,425,'Desktop',{fs:22,c:'#2f80ed',cls:'fade',dl:.5}) + tx(140,452,'Stays on a desk',{fs:15,c:'#4f5578',w:700,cls:'fade',dl:.5}) +
+    tx(410,425,'Laptop',{fs:22,c:'#ff8a00',cls:'fade',dl:.8}) + tx(410,452,'Folds up to carry',{fs:15,c:'#4f5578',w:700,cls:'fade',dl:.8}) +
+    tx(597,425,'Tablet',{fs:22,c:'#23a455',cls:'fade',dl:1.1}) + tx(597,452,'Big touch screen',{fs:15,c:'#4f5578',w:700,cls:'fade',dl:1.1}) +
+    tx(716,425,'Smartphone',{fs:22,c:'#e53965',cls:'fade',dl:1.4}) + tx(716,452,'Fits in a pocket',{fs:15,c:'#4f5578',w:700,cls:'fade',dl:1.4}) +
+    P(400,80,1,'fade',1.8,tx(0,0,'All of these are computers!',{fs:32,w:900,c:'#1d2140'}))
+  )});
+
+add({ch:1, title:'What can you do with a computer?',
+  text:`So much! Here are some favourite things people do every day.`,
+  tipT:'❤️ Most loved', tip:`Seeing and talking to family on a <b>video call</b>, even when they live far away. You will learn how in Chapter 5.`,
+  art:() => {
+    const it = [['📞','Video call family','#d6f5ff'],['✉️','Send email','#ffd6e0'],['📷','Share photos','#fff0c2'],['📰','Read the news','#dff7df'],['🎬','Watch videos','#efe3ff'],['🩺','Book a doctor','#ffe3c2'],['🛒','Shop','#d6f5ff'],['🃏','Play games','#ffd6e0']];
+    let s = P(300,160,1,'pop',.1,D.laptop(`<rect x="8" y="9" width="184" height="114" fill="#ffe9d6"/>` + T(100,70,D.face({hair:'#c9c9c9',glasses:1,shirt:'#e53965'}),.68)));
+    it.forEach((p, i) => {
+      const a = -Math.PI / 2 + i * Math.PI / 4, x = 400 + 320 * Math.cos(a), y = 235 + 170 * Math.sin(a);
+      s += bub(x, y, p[0], p[2], .4 + i * .18, 38) + tx(x, y + 60, p[1], {fs:18, cls:'fade', dl:.5 + i * .18, halo:6});
+    });
+    return SVG(s);
+  }});
+
+/* ===== CHAPTER 2: MEET THE PARTS ===== */
+chap(2, `A desktop computer is a team of parts that work together. Let us meet each one.`, ['Monitor','Computer box','Keyboard','Mouse','Speakers and more','Laptops, tablets, phones']);
+
+add({ch:2, title:'Let us build a computer desk',
+  text:`Watch the parts arrive one by one. Each part has its own job, and together they make a <b>complete computer</b>.`,
+  tipT:'🔌 They all connect', tip:`Every part plugs into the <b>computer box</b> with a cable, or connects without wires.`,
+  art:() => SVG(
+    P(100,325,1,'fade',0,D.table(600)) +
+    `<path d="M600 315C560 320 545 305 505 300" stroke="#555c80" stroke-width="5" fill="none" class="fade" style="animation-delay:1.8s"/>` +
+    P(290,161,1,'drop',.5,D.monitor(D.desk())) + lab(400,250,'Monitor (screen)','#ff8a00',1.0) +
+    P(600,170,1,'drop',1.3,D.tower()) + lab(642,145,'Computer box','#2f80ed',1.8) +
+    P(270,346,1,'rise',2.2,D.kb(260,28)) + lab(400,440,'Keyboard','#23a455',2.6) +
+    P(560,343,.42,'rise',2.9,D.mouse()) + lab(600,440,'Mouse','#e53965',3.2) +
+    P(215,262,.8,'drop',3.5,D.speaker()) + P(525,262,.8,'drop',3.5,D.speaker()) + lab(200,240,'Speakers','#7c4dff',3.9) +
+    P(386,133,.7,'drop',4.3,D.webcam()) + lab(400,108,'Webcam','#00a3a3',4.7)
+  )});
+
+add({ch:2, title:'The monitor (the screen)',
+  text:`The <b>monitor</b> shows you words, pictures and videos. It is like a TV for your computer.`,
+  tipT:'🖥️ Black screen?', tip:`Monitors have their <b>own power button</b>, usually on the bottom edge or the back. Check it is switched on.`,
+  art:() => SVG(
+    P(213,62,1.7,'pop',.1,D.monitor(
+      `<g class="cyc">${D.land()}</g><g class="cyc" style="animation-delay:3s">${D.letter()}</g><g class="cyc" style="animation-delay:6s"><rect x="10" y="10" width="200" height="120" fill="#ffe9d6"/>${T(110,80,D.face({hair:'#c9c9c9',glasses:1,shirt:'#7c4dff'}),.68)}</g>`
+    )) +
+    lab(105,135,'Screen','#ff8a00',.8) + arrow(160,150,250,185,'#ff8a00',.8) +
+    lab(690,300,'Power light','#23a455',1.2,18) + arrow(690,280,572,305,'#23a455',1.2,4) +
+    lab(130,400,'Stand','#7c4dff',1.5,18) + arrow(178,395,320,380,'#7c4dff',1.5,4) +
+    tx(400,480,'Pictures 🏞️  ·  Letters ✉️  ·  Video calls 👵',{fs:22,c:'#4f5578',cls:'fade',dl:1.8})
+  )});
+
+add({ch:2, title:'The computer box',
+  text:`This box holds the <b>real computer</b>: the brain, the memory, and the place where your photos and letters are kept. Every other part plugs into it.`,
+  tipT:'💻 On a laptop', tip:`All of this is squeezed in underneath the keyboard.`,
+  art:() => {
+    let vents = '';
+    for (let i = 0; i < 4; i++) vents += `<rect x="${618}" y="${338 + i * 12}" width="84" height="5" rx="2.5" fill="#555c80"/>`;
+    return SVG(
+      tx(128,65,'Outside',{fs:24,c:'#4f5578'}) + P(60,95,1.6,'slL',.1,D.tower()) +
+      arrow(208,250,252,250,'#ff8a00',.5,6) +
+      tx(510,40,'Inside',{fs:24,c:'#4f5578'}) +
+      P(262,58,1,'pop',.6,`<rect width="500" height="400" rx="18" fill="#3d4466"/><rect x="18" y="18" width="464" height="364" rx="10" fill="#2e8b57"/>`) +
+      `<path d="M300 300C360 270 420 300 520 260M330 120C400 140 470 110 560 150" stroke="#9be7b5" stroke-width="3" fill="none" opacity=".55" class="fade" style="animation-delay:.9s"/>` +
+      P(430,170,1,'pop',1.0,`<rect x="-55" y="-55" width="110" height="110" rx="12" fill="#c0c5d8"/><circle r="45" fill="#262b45"/>`) +
+      P(430,170,1,'pop',1.0,A('spinf',0,`<path d="M0 -40Q16 -20 0 0Q-16 -20 0 -40zM40 0Q20 16 0 0Q20 -16 40 0zM0 40Q-16 20 0 0Q16 20 0 40zM-40 0Q-20 -16 0 0Q-20 16 -40 0z" fill="#8a90b0"/><circle r="9" fill="#ffb020"/>`)) +
+      [0,1,2].map(i => P(548 + i * 24,105,1,'rise',1.3 + i * .1,`<rect width="16" height="135" rx="3" fill="#1f5f3f"/>${[0,1,2,3,4].map(j => `<rect x="3" y="${10 + j * 25}" width="10" height="16" fill="#ffc94d"/>`).join('')}`)).join('') +
+      P(330,320,1,'pop',1.6,`<rect width="120" height="55" rx="8" fill="#555c80"/><rect x="10" y="12" width="100" height="10" rx="3" fill="#8a90b0"/><circle cx="105" cy="42" r="4" fill="#39e07a" class="blink"/>`) +
+      P(600,300,1,'pop',1.8,`<rect width="135" height="95" rx="8" fill="#6b7190"/>${T(50,47,A('spinf',0,`<circle r="30" fill="#2b3050"/><path d="M0 -26Q11 -13 0 0Q-11 -13 0 -26zM26 0Q13 11 0 0Q13 -11 26 0zM0 26Q-11 13 0 0Q11 13 0 26zM-26 0Q-13 -11 0 0Q-13 11 -26 0z" fill="#8a90b0"/>`))}`) +
+      lab(430,250,'Brain (processor)','#ff8a00',2.1,17) +
+      lab(584,88,'Memory','#2f80ed',2.3,17) +
+      lab(390,300,'Storage (files)','#7c4dff',2.5,17) +
+      lab(667,282,'Power','#e53965',2.7,17) +
+      lab(430,95,'Fan keeps it cool','#00a3a3',2.9,15)
+    );
+  }});
+
+add({ch:2, title:'The keyboard',
+  text:`The <b>keyboard</b> is for typing letters, numbers and words. Press a key and its letter appears on the screen.<br><br>Watch the special keys: <b>Shift</b> makes a capital letter, <b>Space</b> makes a gap, <b>Backspace</b> rubs out, and <b>Enter</b> means "done".`,
+  tipT:'🐢 No rush', tip:`Take your time and look for each letter. Nobody types fast at first, and the computer happily waits for you.`,
+  art:() => SVG(
+    `<rect x="120" y="14" width="560" height="160" rx="16" fill="#2d3250"/><rect x="134" y="28" width="532" height="132" rx="6" fill="#fff"/>` +
+    `<text x="160" y="104" font-size="48" font-weight="900" fill="#1d2140"><tspan id="kbt"></tspan><tspan class="blink" fill="#ff8a00">|</tspan></text>` +
+    `<text id="kbcap" x="400" y="146" font-size="20" font-weight="800" fill="#ff8a00" text-anchor="middle"></text>` +
+    T(55,222,D.qwerty())
+  ),
+  init(el, ctx){
+    const t = el.querySelector('#kbt'), cap = el.querySelector('#kbcap');
+    const seq = [['Shift','H'],['E'],['L'],['L'],['O'],['Space'],['Shift','M'],['A'],['R'],['Y'],['Back'],['Back'],['Back'],['Back'],['Shift','S'],['A'],['M'],['Enter']];
+    let i = 0, s = '', wait = 0;
+    const flash = k => { const r = el.querySelector(`[data-k="${k}"] rect`); if (!r) return; r.classList.add('hit'); ctx.after(() => r.classList.remove('hit'), 380); };
+    ctx.every(() => {
+      if (wait > 0){ wait--; return; }
+      if (i >= seq.length){ i = 0; s = ''; t.textContent = ''; cap.textContent = ''; return; }
+      const keys = seq[i++], k = keys[keys.length - 1];
+      keys.forEach(flash);
+      if (k === 'Back'){ s = s.slice(0, -1); cap.textContent = 'Backspace rubs out the last letter'; }
+      else if (k === 'Space'){ s += ' '; cap.textContent = 'Space bar makes a gap'; }
+      else if (k === 'Enter'){ cap.textContent = 'Enter means "I am done!" ✓'; wait = 5; }
+      else if (keys[0] === 'Shift'){ s += k; cap.textContent = 'Shift + ' + k + ' makes a capital ' + k; }
+      else { s += k.toLowerCase(); cap.textContent = ''; }
+      t.textContent = s;
+    }, 650);
+  }});
+
+add({ch:2, title:'The mouse',
+  text:`The <b>mouse</b> is your pointing hand. When you slide it on the table, an <b>arrow</b> moves on the screen in the same direction.`,
+  tipT:'🖱️ Three parts to know', tip:`<b>Left button</b>: click (you will use this most). <b>Right button</b>: shows extra choices. <b>Wheel</b>: scrolls the page up and down.`,
+  art:() => SVG(
+    P(90,140,2.4,'pop',.1,D.mouse('#e53965')) +
+    lab(115,95,'Left button: click','#e53965',.7,16) + arrow(118,112,128,170,'#e53965',.7,4) +
+    lab(300,180,'Right button: menu','#7c4dff',1,16) + arrow(240,182,185,182,'#7c4dff',1,4) +
+    lab(150,390,'Wheel: scroll','#2f80ed',1.3,16) + arrow(150,370,150,206,'#2f80ed',1.3,4) +
+    P(440,40,1.35,'pop',.4,D.monitor(D.land() + T(100,60,`<g class="cmove">${D.cursor(1)}</g>`))) +
+    `<rect x="520" y="330" width="150" height="120" rx="18" fill="#efe3ff"/>` +
+    T(572,352,`<g class="mmove">${D.mouse('#e53965')}</g>`,.9) +
+    tx(595,480,'Move the mouse: the arrow moves too!',{fs:19,c:'#4f5578',cls:'fade',dl:1})
+  )});
+
+add({ch:2, title:'Speakers and headphones',
+  text:`<b>Speakers</b> let you hear sound: music, videos, and the voices of family on a video call. <b>Headphones</b> do the same, just for your ears.`,
+  tipT:'🔈 No sound?', tip:`Look for the little speaker symbol at the bottom corner of the screen. Click it to turn the volume up. Also check the speakers are switched on.`,
+  art:() => SVG(
+    rings(195,262,70,'#7c4dff',3,5) + rings(605,262,70,'#7c4dff',3,5) +
+    P(150,170,1.6,'drop',.1,D.speaker()) + P(560,170,1.6,'drop',.3,D.speaker()) +
+    P(330,175,1.4,'pop',.6,A('bob',0,D.headphones())) +
+    ['♪','♫','♪','♫'].map((n, i) => `<text x="${370 + i * 22}" y="300" font-size="40" fill="${['#e53965','#2f80ed','#ff8a00','#23a455'][i]}" class="note" style="animation-delay:${i * .75}s">${n}</text>`).join('') +
+    tx(195,380,'Speakers',{fs:24,c:'#7c4dff',cls:'fade',dl:.8}) + tx(605,380,'Speakers',{fs:24,c:'#7c4dff',cls:'fade',dl:.8}) +
+    tx(400,350,'Headphones',{fs:24,c:'#ff7a59',cls:'fade',dl:1}) +
+    P(400,445,1,'pop',1.3,`<rect x="-150" y="-30" width="300" height="60" rx="30" fill="#efe3ff"/><text x="-95" y="12" font-size="32" text-anchor="middle">🔈</text><rect x="-60" y="-6" width="170" height="12" rx="6" fill="#d6c9f5"/><rect x="-60" y="-6" width="120" height="12" rx="6" fill="#7c4dff" class="charge"/>`)
+  )});
+
+add({ch:2, title:'More helpers',
+  text:`Some extra parts that make a computer even more useful. You do not need all of them, but they are handy!`,
+  art:() => {
+    const cell = (x, y, col, dev, t, l1, l2, dl) => P(x, y, 1, 'pop', dl, `<rect width="375" height="220" rx="22" fill="${col}"/>${dev}<text x="185" y="80" font-size="28" font-weight="900" fill="#1d2140">${t}</text><text x="185" y="114" font-size="18" font-weight="700" fill="#4f5578">${l1}</text><text x="185" y="140" font-size="18" font-weight="700" fill="#4f5578">${l2}</text>`);
+    return SVG(
+      cell(17,22,'#fff0c2', T(25,55,D.printer() + `<g class="paper"><rect x="24" y="62" width="72" height="52" fill="#fff" stroke="#aab0c6"/><text x="60" y="96" font-size="22" text-anchor="middle">🌻</text></g>`,1.25), 'Printer','Puts your letters','and photos on paper',.1) +
+      cell(408,22,'#d6f5ff', T(55,45,D.webcam(),2.3), 'Webcam','A tiny camera so','family can see you',.3) +
+      cell(17,258,'#ffd6e0', rings(80,60,40,'#e53965',3,4) + T(55,30,D.mic(),1.7), 'Microphone','Lets other people','hear your voice',.5) +
+      cell(408,258,'#dff7df', `<rect x="128" y="70" width="26" height="70" rx="4" fill="#9aa0bb"/><rect x="132" y="92" width="18" height="26" fill="#2d3250"/>` + T(20,90,`<g class="plug">${D.usb()}</g>`), 'Memory stick','Carries your files','between computers',.7)
+    );
+  }});
+
+add({ch:2, title:'The laptop',
+  text:`A <b>laptop</b> is a whole computer that folds up like a book. The screen, keyboard, speakers and camera are all <b>built in</b>.`,
+  tipT:'👆 The touchpad', tip:`The flat square below the keys is a <b>touchpad</b>. Slide one finger on it to move the arrow. Tap it to click. It works just like a mouse.`,
+  art:() => SVG(
+    P(200,62,2,'fade',0,`<g class="lid">${`<rect width="200" height="132" rx="10" fill="#2d3250"/><rect x="8" y="9" width="184" height="114" rx="3" fill="#cfefff"/>${D.desk(8,9,184,114)}<circle cx="100" cy="4.5" r="2.4" fill="#8a90b0"/>`}</g>` + D.laptop().replace(/<g class="lidg">[\s\S]*?<\/g>/, '')) +
+    lab(400,190,'Screen','#ff8a00',1.8) +
+    lab(400,32,'Webcam','#00a3a3',2.1,18) + arrow(400,50,400,64,'#00a3a3',2.1,4) +
+    lab(95,320,'Keyboard','#23a455',2.4,18) + arrow(150,330,210,340,'#23a455',2.4,4) +
+    lab(400,470,'Touchpad = mouse','#e53965',2.7,18) + arrow(400,450,400,400,'#e53965',2.7,4) +
+    `<path d="M648 400C690 410 700 440 735 445" stroke="#555c80" stroke-width="5" fill="none" class="fade" style="animation-delay:3s"/>` +
+    P(735,430,1,'pop',3.1,`<rect width="40" height="30" rx="6" fill="#3d4466"/><path d="M22 4L12 17H20L16 27L28 12H20z" fill="#ffd23f"/>`) +
+    tx(745,410,'Charger',{fs:18,c:'#4f5578',cls:'fade',dl:3.2})
+  )});
+
+add({ch:2, title:'Tablets and smartphones',
+  text:`Tablets and smartphones are computers with a <b>touch screen</b>. Instead of a mouse, you use your <b>finger</b>.`,
+  tipT:'✋ Finger moves', tip:`<b>Tap</b> = click. <b>Swipe</b> = slide your finger to move the page. <b>Pinch</b> two fingers apart to make things bigger.`,
+  art:() => {
+    let apps = '';
+    const ac = ['#ff7a7a','#ffc94d','#5cc96b','#5d9bff','#b388ff','#ff8a00','#00a3a3','#e53965','#7c4dff','#23a455','#2f80ed','#ffb020'];
+    const ae = ['✉️','📷','📞','🌐','🎵','🗓️','🌦️','❤️','🃏','🗺️','📰','⏰'];
+    for (let i = 0; i < 12; i++){ const x = 22 + (i % 3) * 34, y = 24 + Math.floor(i / 3) * 34; apps += `<rect x="${x}" y="${y}" width="26" height="26" rx="7" fill="${ac[i]}"/><text x="${x + 13}" y="${y + 19}" font-size="15" text-anchor="middle">${ae[i]}</text>`; }
+    const pics = ['#ffe3c2','#d6f5ff','#efe3ff'], pe = ['🌻','🐶','🎂'];
+    let strip = '';
+    pics.forEach((c, i) => { strip += `<rect x="${5 + i * 54}" y="12" width="54" height="94" fill="${c}"/><text x="${32 + i * 54}" y="68" font-size="30" text-anchor="middle">${pe[i]}</text>`; });
+    return SVG(
+      `<defs><clipPath id="phc"><rect x="5" y="12" width="54" height="94"/></clipPath></defs>` +
+      P(120,70,1.65,'drop',.1,D.tablet(`<rect x="9" y="12" width="112" height="146" fill="#1d2140"/>` + apps + `<circle cx="${22 + 34 + 13}" cy="${24 + 34 + 13}" r="16" fill="#fff" class="tap"/>`)) +
+      P(520,90,1.9,'drop',.4,`<rect width="64" height="120" rx="12" fill="#2d3250"/><g clip-path="url(#phc)"><g class="swipe">${strip}</g></g><circle cx="32" cy="113" r="3.5" fill="#555c80"/><g class="finger"><circle cx="48" cy="60" r="9" fill="#fff" stroke="#2d3250" stroke-width="2" opacity=".85"/></g>`) +
+      lab(228,420,'Tap = click','#23a455',1) +
+      lab(581,420,'Swipe = slide','#e53965',1.3)
+    );
+  }});
+
+add({ch:2, title:'Power and cables',
+  text:`A desktop computer must be <b>plugged in</b> to work. Laptops, tablets and phones have a <b>battery</b> inside. Charge them like a mobile phone.`,
+  tipT:'⚡ Protect it', tip:`Plug your computer into a <b>power strip with a surge protector</b>. It guards against sudden power spikes, like during a storm.`,
+  art:() => SVG(
+    `<rect x="0" y="0" width="80" height="500" fill="#f6efe4"/>` +
+    P(30,210,1,'pop',.1,`<rect width="56" height="86" rx="10" fill="#fff" stroke="#9aa0bb" stroke-width="3"/><rect x="18" y="22" width="6" height="16" rx="2" fill="#555c80"/><rect x="32" y="22" width="6" height="16" rx="2" fill="#555c80"/><circle cx="28" cy="58" r="5" fill="#555c80"/>`) +
+    `<path d="M86 260C140 260 120 430 170 430" stroke="#3d4466" stroke-width="7" fill="none"/><path d="M86 260C140 260 120 430 170 430" stroke="#ffd23f" stroke-width="3" fill="none" class="dash"/>` +
+    P(170,415,1,'pop',.3,`<rect width="270" height="36" rx="10" fill="#e8ebf5" stroke="#9aa0bb" stroke-width="3"/>${[0,1,2,3].map(i => `<rect x="${24 + i * 52}" y="10" width="30" height="16" rx="4" fill="#555c80"/>`).join('')}<rect x="236" y="9" width="22" height="18" rx="4" fill="#e0344f"/>`) +
+    `<path d="M220 420C220 380 320 380 360 330" stroke="#3d4466" stroke-width="6" fill="none"/><path d="M220 420C220 380 320 380 360 330" stroke="#ffd23f" stroke-width="2.5" fill="none" class="dash"/>` +
+    `<path d="M272 420C280 360 520 400 560 335" stroke="#3d4466" stroke-width="6" fill="none"/><path d="M272 420C280 360 520 400 560 335" stroke="#ffd23f" stroke-width="2.5" fill="none" class="dash"/>` +
+    P(250,140,1,'pop',.5,D.monitor(D.desk())) + P(520,150,1.05,'pop',.7,D.tower()) +
+    lab(100,180,'Wall socket','#4f5578',1.1,17) + lab(305,480,'Power strip','#e53965',1.3,17) +
+    P(645,300,.55,'pop',1.5,D.laptop(D.desk(8,9,184,114))) +
+    P(668,225,1,'pop',1.7,`<rect width="80" height="40" rx="8" fill="#fff" stroke="#1d2140" stroke-width="4"/><rect x="80" y="12" width="7" height="16" rx="2" fill="#1d2140"/><rect x="6" y="6" width="68" height="28" rx="4" fill="#23a455" class="charge"/><path d="M44 8L32 22H40L36 33L50 18H42z" fill="#fff"/>`) +
+    tx(712,210,'Battery charging',{fs:17,c:'#23a455',cls:'fade',dl:1.8})
+  )});
+
+add(Object.assign({ch:2, title:'Quick check',
+  text:`Let us see what you remember. Click the answer you think is right. It is fine to guess!`},
+  quiz('Which part do you use to <b>point and click</b>?', ['⌨️ The keyboard','🖱️ The mouse','🔈 The speaker'], 1, 'The mouse moves the arrow on the screen, and you click its left button.')));
+
+/* ===== CHAPTER 3: HOW IT WORKS INSIDE ===== */
+chap(3, `What is going on inside the box? No science degree needed, we will use everyday examples.`, ['In, think, out, store','The brain','Memory and storage','Ones and zeros','Hardware and software','The operating system']);
+
+add({ch:3, title:'Every computer does four jobs',
+  text:`<b>1. In:</b> you give it information (typing, clicking, talking).<br><b>2. Think:</b> the brain works on it.<br><b>3. Out:</b> it shows or plays the result.<br><b>4. Store:</b> it saves things to use later.`,
+  tipT:'🍲 Like cooking', tip:`Ingredients go <b>in</b>, you <b>cook</b>, the meal comes <b>out</b>, and leftovers are <b>stored</b> in the fridge.`,
+  art:() => {
+    const box = (x, y, w, h, col, t, dl) => P(x, y, 1, 'pop', dl, `<rect width="${w}" height="${h}" rx="20" fill="#fff" stroke="${col}" stroke-width="5"/><rect width="${w}" height="50" rx="20" fill="${col}"/><rect y="30" width="${w}" height="20" fill="${col}"/><text x="${w / 2}" y="35" font-size="25" font-weight="900" fill="#fff" text-anchor="middle">${t}</text>`);
+    return SVG(
+      box(30,90,210,215,'#2f80ed','1. IN',.1) + P(48,170,1,'fade',.4,D.kb(175,30)) + P(70,225,.6,'fade',.5,D.mic()) + P(165,225,.6,'fade',.6,D.mouse()) +
+      box(295,90,210,215,'#ff8a00','2. THINK',.7) + P(400,210,1,'pop',1,A('pulse',0,D.chip(78))) +
+      box(560,90,210,215,'#23a455','3. OUT',1.2) + P(578,152,.52,'fade',1.4,D.monitor(D.land())) + P(712,160,.55,'fade',1.5,D.speaker()) + P(690,228,.5,'fade',1.6,D.printer()) +
+      box(295,350,210,135,'#7c4dff','4. STORE',1.8) + P(345,410,.62,'fade',2.1,D.folder()) + P(415,404,.6,'fade',2.2,D.doc('#7c4dff')) +
+      arrow(244,198,288,198,'#2f80ed',1.2,6) + mover('M244 198H286',1,1.4,dot('#2f80ed',7)) +
+      arrow(509,198,553,198,'#23a455',1.6,6) + mover('M509 198H551',1,1.8,dot('#23a455',7)) +
+      `<g class="fade" style="animation-delay:2.2s">${arrow(385,310,385,343,'#7c4dff',0,6)}${arrow(415,343,415,310,'#7c4dff',0,6)}</g>` +
+      mover('M385 310V343',1,2.5,dot('#7c4dff',6)) + mover('M415 343V310',1,3,dot('#7c4dff',6))
+    );
+  }});
+
+add({ch:3, title:'The brain: the processor',
+  text:`The <b>processor</b> (also called the <b>CPU</b>) is the computer's brain. It does billions of tiny steps <b>every single second</b>.`,
+  tipT:'🤯 How fast is that?', tip:`If you counted one number every second, day and night, it would take you over <b>30 years</b> to reach one billion. A processor does that in about a second.`,
+  art:() => {
+    const lines = ['M40 175H280','M40 265H280','M760 175H520','M760 265H520','M340 20V112','M460 20V112','M340 470V388','M460 470V388'];
+    return SVG(
+      lines.map((d, i) => `<path d="${d}" stroke="#9be7d9" stroke-width="6" fill="none" stroke-linecap="round"/>` + mover(d, 1.4, i * .18, dot(['#00a3a3','#ff8a00','#7c4dff','#e53965'][i % 4], 7))).join('') +
+      P(400,220,1,'pop',.1,A('pulse',0,D.chip(150))) +
+      `<rect x="215" y="415" width="370" height="64" rx="32" fill="#e0f7f5"/>` +
+      `<text id="cnt" x="400" y="458" font-size="30" font-weight="900" fill="#00a3a3" text-anchor="middle">0 steps</text>`
+    );
+  },
+  init(el, ctx){
+    const c = el.querySelector('#cnt'); let n = 0;
+    ctx.every(() => { n += 147000000 + Math.floor(Math.random() * 9000000); if (n > 9e11) n = 0; c.textContent = n.toLocaleString('en-US') + ' steps'; }, 50);
+  }});
+
+add({ch:3, title:'Memory and storage',
+  text:`<b>Memory</b> is like the top of your desk: the things you are working on <b>right now</b>. When the computer turns off, the desk is cleared.<br><br><b>Storage</b> is like a filing cabinet: your photos and letters stay safe there, even when the power is off.`,
+  tipT:'💾 That is why we "save"', tip:`Saving moves your work from the desk into the filing cabinet, so it is still there tomorrow.`,
+  art:() => SVG(
+    `<rect x="40" y="290" width="340" height="18" rx="4" fill="#d9a06e"/><rect x="58" y="308" width="14" height="140" fill="#8f5f3a"/><rect x="348" y="308" width="14" height="140" fill="#8f5f3a"/>` +
+    P(520,140,1,'pop',.1,`<rect width="170" height="310" rx="10" fill="#8a90b0"/>${[0,1,2].map(i => `<rect x="12" y="${14 + i * 100}" width="146" height="88" rx="8" fill="#b9bfd6"/><rect x="60" y="${48 + i * 100}" width="50" height="12" rx="6" fill="#555c80"/>`).join('')}`) +
+    P(560,155,.7,'fade',.2,D.doc('#7c4dff')) +
+    `<g class="mem-paper">${T(578,160,D.doc('#00a3a3'),.8)}</g>` +
+    `<text x="210" y="250" font-size="22" font-weight="900" fill="#00a3a3" text-anchor="middle" class="mem-on">Working on it now ✏️</text>` +
+    `<rect width="800" height="500" fill="#1d2140" class="mem-dim"/>` +
+    `<g class="mem-off"><rect x="300" y="20" width="200" height="64" rx="32" fill="#e0344f"/><text x="400" y="63" font-size="30" font-weight="900" fill="#fff" text-anchor="middle">⏻ Power off</text>` +
+    `<text x="210" y="250" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">Desk cleared!</text>` +
+    `<text x="605" y="125" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">Still saved ✓</text></g>` +
+    lab(210,470,'Memory = your desk','#00a3a3',.6,19) + lab(605,478,'Storage = filing cabinet','#7c4dff',.8,18)
+  )});
+
+add({ch:3, title:'Everything is ones and zeros',
+  text:`Deep inside, a computer only understands two things: <b>on</b> and <b>off</b>. We write them as <b>1</b> and <b>0</b>.<br><br>Every letter, photo and song is stored as millions of these tiny switches.`,
+  tipT:'💡 Like light switches', tip:`Eight little switches are enough for one letter. The letter <b>H</b> is <b>01001000</b>.`,
+  art:() => {
+    let s = `<text id="bl" x="400" y="95" font-size="84" font-weight="900" fill="#00a3a3" text-anchor="middle">H</text>`;
+    for (let i = 0; i < 8; i++){ s += T(120 + i * 80, 230, D.bulb(i)) + `<text class="bd" x="${120 + i * 80}" y="320" font-size="40" font-weight="900" fill="#1d2140" text-anchor="middle">0</text>`; }
+    s += tx(400,400,'ON = 1     OFF = 0',{fs:30,c:'#4f5578'}) + `<text id="bcap" x="400" y="455" font-size="22" font-weight="800" fill="#00a3a3" text-anchor="middle"></text>`;
+    return SVG(s);
+  },
+  init(el, ctx){
+    const word = 'HELLO'; let i = 0;
+    const show = () => {
+      const ch = word[i % word.length], code = ch.charCodeAt(0).toString(2).padStart(8, '0');
+      el.querySelector('#bl').textContent = ch;
+      el.querySelectorAll('.bulb').forEach((b, j) => b.classList.toggle('on', code[j] === '1'));
+      el.querySelectorAll('.bd').forEach((d, j) => { d.textContent = code[j]; d.setAttribute('fill', code[j] === '1' ? '#e09b00' : '#9aa0bb'); });
+      el.querySelector('#bcap').textContent = `The letter ${ch} = ${code}`;
+      i++;
+    };
+    show(); ctx.every(show, 2200);
+  }});
+
+add({ch:3, title:'Hardware and software',
+  text:`<b>Hardware</b> is the parts you can touch: the screen, keyboard, the box.<br><br><b>Software</b> is the instructions that tell the hardware what to do. An <b>app</b> or <b>program</b> is a piece of software that does one job.`,
+  tipT:'🎹 Like a piano', tip:`The piano is the <b>hardware</b>. The sheet music is the <b>software</b>. You need both to hear a song!`,
+  art:() => {
+    let keys = '';
+    for (let i = 0; i < 8; i++) keys += `<rect x="${i * 40}" y="0" width="38" height="120" rx="4" fill="#fff" stroke="#9aa0bb" stroke-width="2" ${[1,3,6].includes(i) ? `class="kpr" style="animation-delay:${i * .4}s"` : ''}/>`;
+    [0,1,3,4,5].forEach(i => keys += `<rect x="${i * 40 + 26}" y="0" width="26" height="72" rx="3" fill="#1d2140"/>`);
+    let staff = '';
+    for (let i = 0; i < 5; i++) staff += `<line x1="20" x2="280" y1="${40 + i * 16}" y2="${40 + i * 16}" stroke="#9aa0bb" stroke-width="2"/>`;
+    const notes = [[60,96],[110,80],[160,104],[210,72],[250,88]].map(([x, y], i) => `<g class="pop" style="animation-delay:${1 + i * .2}s"><ellipse cx="${x}" cy="${y}" rx="10" ry="7.5" fill="#00a3a3"/><line x1="${x + 9}" y1="${y}" x2="${x + 9}" y2="${y - 40}" stroke="#00a3a3" stroke-width="3"/></g>`).join('');
+    return SVG(
+      `<style>.kpr{animation:kpr 2.4s infinite}@keyframes kpr{0%,8%{fill:#ffd23f}14%,100%{fill:#fff}}</style>` +
+      tx(200,70,'HARDWARE',{fs:34,c:'#ff8a00',w:900}) + tx(200,105,'You can touch it',{fs:20,c:'#4f5578'}) +
+      P(40,170,1,'slL',.2,`<rect x="-14" y="-40" width="348" height="174" rx="16" fill="#3d4466"/>${keys}`) +
+      tx(600,70,'SOFTWARE',{fs:34,c:'#00a3a3',w:900}) + tx(600,105,'Instructions to follow',{fs:20,c:'#4f5578'}) +
+      P(450,140,1,'slR',.5,`<rect width="300" height="170" rx="14" fill="#fff" stroke="#00a3a3" stroke-width="4"/>${staff}${notes}`) +
+      ['♪','♫','♪'].map((n, i) => mover('M450 250C410 180 380 180 360 240', 2.4, 1.2 + i * .8, `<text font-size="38" fill="#7c4dff" text-anchor="middle">${n}</text>`)).join('') +
+      P(400,410,1,'rise',1.8,`<rect x="-330" y="-46" width="660" height="92" rx="20" fill="#e0f7f5"/><text x="-300" y="10" font-size="22" font-weight="900" fill="#00a3a3">Apps:</text>${['🧮','🌐','✉️','🃏','📷','🎵'].map((e, i) => `<rect x="${-200 + i * 85}" y="-32" width="64" height="64" rx="16" fill="#fff" stroke="#9be7d9" stroke-width="3"/><text x="${-168 + i * 85}" y="12" font-size="34" text-anchor="middle">${e}</text>`).join('')}`)
+    );
+  }});
+
+add({ch:3, title:'The operating system',
+  text:`The <b>operating system</b> is the main software that runs everything. It is the <b>manager</b> that lets you, your apps, and the hardware work together.`,
+  tipT:'🏷️ Names you will hear', tip:`<b>Windows</b> and <b>Mac</b> on computers. <b>Android</b> and <b>iPhone (iOS)</b> on phones and tablets.`,
+  art:() => {
+    const layer = (y, h, col, t, sub, dl) => P(130, y, 1, 'drop', dl, `<rect width="560" height="${h}" rx="18" fill="${col}"/><text x="280" y="${sub ? h / 2 - 2 : h / 2 + 10}" font-size="28" font-weight="900" fill="#fff" text-anchor="middle">${t}</text>${sub ? `<text x="280" y="${h / 2 + 26}" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" opacity=".92">${sub}</text>` : ''}`);
+    return SVG(
+      layer(395,80,'#8a90b0','Hardware','screen · keyboard · box · mouse',.1) +
+      layer(300,80,'#00a3a3','Operating system','Windows · Mac · Android · iPhone',.6) +
+      layer(205,80,'#ff8a00','Apps','email · web browser · photos · games',1.1) +
+      P(410,120,.95,'drop',1.6,D.face({hair:'#c9c9c9',glasses:1,shirt:'#7c4dff'})) + lab(520,110,'You!','#7c4dff',2,22) +
+      `<g class="fade" style="animation-delay:2.2s">${arrow(80,440,80,140,'#00a3a3',0,6)}${arrow(730,140,730,440,'#00a3a3',0,6)}</g>` +
+      mover('M80 440V140',2,2.4,dot('#ffb020',8)) + mover('M730 140V440',2,2.8,dot('#ffb020',8))
+    );
+  }});
+
+</script>
+<script>
+/* ===== CHAPTER 4: USING A COMPUTER ===== */
+chap(4, `Time to try it yourself! The next pages have little practice games. Have fun with them.`, ['Turning it on','The desktop','Clicking','Double-clicking','Scrolling','Dragging','Typing','Windows','Files and folders','Turning it off']);
+
+/* manual double-click detector (generous timing for beginners) */
+function dbl(el, single, double){
+  let last = 0;
+  el.addEventListener('click', e => {
+    const now = Date.now();
+    if (now - last < 650){ last = 0; double(e); } else { last = now; single(e); }
+  });
+}
+
+add({ch:4, title:'Turning the computer on',
+  text:`Find the <b>power button</b>. It has this symbol: <b>⏻</b><br><br>Press it once and let go. The computer takes a little while to wake up, so be patient.`,
+  tipT:'💻 On a laptop', tip:`Open the lid. The power button is usually above the keyboard or on the side. On a desktop, switch the monitor on too.`,
+  art:() => SVG(
+    `<rect x="60" y="306" width="680" height="14" rx="5" fill="#d9a06e"/>` +
+    P(150,40,1.5,'pop',.1,D.monitor(
+      `<g id="pwoff"><rect x="10" y="10" width="200" height="120" fill="#14162b"/><text x="110" y="76" font-size="13" font-weight="700" fill="#555c80" text-anchor="middle">(the screen is off)</text></g>` +
+      `<g id="pwboot" style="display:none"><rect x="10" y="10" width="200" height="120" fill="#14162b"/><rect x="92" y="40" width="16" height="16" fill="#ff7a59"/><rect x="112" y="40" width="16" height="16" fill="#5cc96b"/><rect x="92" y="60" width="16" height="16" fill="#5d9bff"/><rect x="112" y="60" width="16" height="16" fill="#ffc94d"/>${T(110,100,`<g class="spinf"><circle r="9" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="30 30"/></g>`)}</g>` +
+      `<g id="pwdesk" style="display:none">${D.desk()}<text x="110" y="62" font-size="18" font-weight="900" fill="#1d2140" text-anchor="middle">Welcome!</text></g>`
+    )) +
+    T(560,60,`<g id="pwtower">${D.tower('#9aa0bb')}</g><circle id="pwring" cx="42" cy="58" r="20" fill="none" stroke="#ffb020" stroke-width="5" class="pulse"/><rect x="0" y="0" width="85" height="175" fill="transparent" style="cursor:pointer" id="pwhit"/>`,1.4) +
+    `<text id="pwhint" x="620" y="40" font-size="20" font-weight="900" fill="#ffb020" text-anchor="middle">Press me! ⬇</text>`
+  ) + `<button class="bigbtn" id="pwb">⏻ Press the power button</button><div class="status" id="pws">The power button is on the computer box. It has this symbol: ⏻</div>`,
+  init(el, ctx){
+    const $$ = id => el.querySelector('#' + id);
+    let on = false, busy = false;
+    const press = () => {
+      if (busy) return;
+      if (!on){
+        busy = true; on = true;
+        $$('pwtower').innerHTML = D.tower('#39e07a'); $$('pwring').style.display = 'none'; $$('pwhint').style.display = 'none';
+        $$('pwoff').style.display = 'none'; $$('pwboot').style.display = '';
+        $$('pws').textContent = 'Starting up… A real computer can take a minute or two. Be patient!';
+        ctx.after(() => { $$('pwboot').style.display = 'none'; $$('pwdesk').style.display = ''; $$('pws').textContent = '🎉 It is on! This first screen is called the desktop.'; $$('pwb').textContent = '↺ Try it again'; busy = false; confetti(el, 40); }, 2800);
+      } else {
+        on = false;
+        $$('pwtower').innerHTML = D.tower('#9aa0bb'); $$('pwring').style.display = ''; $$('pwhint').style.display = '';
+        $$('pwdesk').style.display = 'none'; $$('pwoff').style.display = '';
+        $$('pwb').textContent = '⏻ Press the power button';
+        $$('pws').textContent = 'The power button is on the computer box. It has this symbol: ⏻';
+      }
+    };
+    $$('pwb').onclick = press; $$('pwhit').onclick = press;
+  }});
+
+add({ch:4, title:'The desktop',
+  text:`When the computer is ready, you see the <b>desktop</b>. It is your starting place, like the top of a real desk.<br><br>Small pictures called <b>icons</b> open things when you double-click them.`,
+  tipT:'🪟 Start button', tip:`Everything on the computer can be found from the <b>Start button</b> in the bottom corner. On a Mac, look at the row of icons along the bottom, called the Dock.`,
+  art:() => {
+    const icon = (y, draw, name, dl) => P(112, y, 1, 'pop', dl, draw + `<text y="44" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" paint-order="stroke" stroke="#1d2140" stroke-width="3">${name}</text>`);
+    return SVG(
+      `<rect x="50" y="20" width="700" height="410" rx="18" fill="#2d3250"/>` + D.land(66,36,668,378) +
+      icon(90,T(-22,-26,D.folder(),.5),'Documents',.4) +
+      icon(180,`<path d="M-16 -18H16L13 22H-13z" fill="#e8ebf5" stroke="#8a90b0" stroke-width="2"/><rect x="-20" y="-24" width="40" height="7" rx="3" fill="#8a90b0"/>`,'Trash',.55) +
+      icon(270,`<circle r="22" fill="#2f80ed"/><ellipse rx="10" ry="22" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M-22 0H22M-18 -11H18M-18 11H18" stroke="#fff" stroke-width="2.5"/>`,'Internet',.7) +
+      `<rect x="66" y="368" width="668" height="46" fill="#1d2140" opacity=".9"/>` +
+      `<rect x="80" y="374" width="36" height="34" rx="8" fill="#2f80ed"/><path d="M89 382h8v8h-8zM99 382h8v8h-8zM89 392h8v8h-8zM99 392h8v8h-8z" fill="#fff"/>` +
+      [0,1,2].map(i => `<rect x="${140 + i * 46}" y="376" width="32" height="30" rx="7" fill="${['#ffc94d','#2f80ed','#e53965'][i]}"/>`).join('') +
+      `<text x="700" y="398" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">10:30</text>` +
+      lab(470,140,'Background picture','#3f51b5',1) +
+      lab(300,190,'Icons: double-click to open','#ff8a00',1.4,18) + arrow(178,190,150,190,'#ff8a00',1.4,4) +
+      lab(130,470,'Start button','#2f80ed',1.8,18) + arrow(105,452,98,414,'#2f80ed',1.8,4) +
+      lab(400,470,'Taskbar','#7c4dff',2.1,18) + arrow(400,452,400,418,'#7c4dff',2.1,4) +
+      lab(700,470,'Clock','#23a455',2.4,18) + arrow(700,452,700,412,'#23a455',2.4,4)
+    );
+  }});
+
+add({ch:4, title:'Practice: clicking',
+  text:`<b>Hold the mouse gently</b>, with your hand resting on it and your pointer finger on the <b>left button</b>.<br><br>To <b>click</b>: point the arrow at something, then press the button and let go, quickly, like a tap. Pop all the balloons!`,
+  tipT:'🖐️ Handy trick', tip:`Ran out of table? Lift the mouse up, put it back in the middle, and keep going. The arrow does not move while the mouse is in the air.`,
+  art:`<div class="play" id="pl"><div class="pmsg" id="pm">Click each balloon to pop it! <span id="pc">0</span> of 6</div></div>`,
+  init(el, ctx){
+    const pl = el.querySelector('#pl');
+    const cols = ['#e53965','#2f80ed','#ffb020','#23a455','#7c4dff','#ff7a59'];
+    const build = () => {
+      pl.querySelectorAll('.balloon,.boom,.bigbtn').forEach(b => b.remove());
+      el.querySelector('#pm').innerHTML = 'Click each balloon to pop it! <span id="pc">0</span> of 6';
+      let n = 0;
+      cols.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.className = 'balloon'; b.setAttribute('aria-label', 'balloon');
+        b.style.left = (6 + i * 15) + '%'; b.style.top = (22 + ((i * 37) % 45)) + '%';
+        b.style.animationDelay = (-i * .6) + 's';
+        b.innerHTML = `<svg viewBox="0 0 60 90"><path d="M30 2C14 2 4 15 4 30c0 18 15 30 26 34 11-4 26-16 26-34C56 15 46 2 30 2z" fill="${c}"/><ellipse cx="20" cy="20" rx="6" ry="9" fill="#fff" opacity=".45"/><path d="M27 64h6l-3 5z" fill="${c}"/><path d="M30 69Q24 78 30 88" stroke="#8a90b0" stroke-width="1.5" fill="none"/></svg>`;
+        b.onclick = () => {
+          b.classList.add('popped');
+          const boom = document.createElement('div'); boom.className = 'boom'; boom.textContent = '💥';
+          boom.style.left = b.style.left; boom.style.top = b.style.top; pl.appendChild(boom);
+          n++; el.querySelector('#pc').textContent = n;
+          if (n === cols.length){
+            el.querySelector('#pm').innerHTML = '🎉 Wonderful! You are a clicking expert!';
+            confetti(pl);
+            const again = document.createElement('button'); again.className = 'bigbtn'; again.textContent = '↺ Play again';
+            again.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5';
+            again.onclick = build; pl.appendChild(again);
+          }
+        };
+        pl.appendChild(b);
+      });
+    };
+    build();
+  }});
+
+add({ch:4, title:'Practice: double-click and right-click',
+  text:`To <b>open</b> an icon, you <b>double-click</b>: two quick clicks, one right after the other, without moving the mouse.<br><br>Try opening the folder. Then try the <b>right button</b> on the folder to see a menu of extra choices.`,
+  tipT:'🐇 Not opening?', tip:`Click a little faster, and keep the mouse very still between the two clicks. It takes practice, so keep trying!`,
+  art:`<div class="play" id="dp"><div class="pmsg" id="dm">Double-click the folder to open it</div><button class="folderbtn" id="fb"><span class="ficon">📁</span>Family Photos</button></div>`,
+  init(el){
+    const dp = el.querySelector('#dp'), fb = el.querySelector('#fb'), dm = el.querySelector('#dm');
+    const closeMenu = () => { const m = dp.querySelector('.ctxmenu'); if (m) m.remove(); };
+    dbl(fb, () => { closeMenu(); fb.classList.add('sel'); dm.innerHTML = '👍 That was <span>one click</span>: it selects the folder. Now click <span>twice, quickly!</span>'; },
+      () => {
+        closeMenu(); fb.classList.remove('sel');
+        dm.innerHTML = '🎉 You opened it with a <span>double-click!</span>';
+        const w = document.createElement('div'); w.className = 'openwin';
+        w.innerHTML = `<div class="bar">📁 Family Photos <button aria-label="Close">✕</button></div><div class="photos"><span>🌻</span><span>🐶</span><span>🎂</span><span>👨‍👩‍👧</span><span>🏖️</span><span>🎄</span></div>`;
+        w.querySelector('button').onclick = () => { w.remove(); dm.innerHTML = 'Closed with the ✕ button. Now try a <span>right-click</span> on the folder.'; };
+        dp.appendChild(w); confetti(dp, 40);
+      });
+    fb.addEventListener('contextmenu', e => {
+      e.preventDefault(); closeMenu();
+      const r = dp.getBoundingClientRect(), m = document.createElement('div');
+      m.className = 'ctxmenu'; m.innerHTML = '<div>📂 Open</div><div>✏️ Rename</div><div>📋 Copy</div><div>🗑️ Delete</div>';
+      m.style.left = Math.min(e.clientX - r.left, r.width - 170) + 'px'; m.style.top = Math.min(e.clientY - r.top, r.height - 190) + 'px';
+      dp.appendChild(m);
+      dm.innerHTML = '👏 That was a <span>right-click!</span> It shows a menu of extra choices.';
+      m.onclick = ev => { ev.stopPropagation(); closeMenu(); };
+    });
+    dp.addEventListener('click', e => { if (!e.target.closest('.ctxmenu') && !e.target.closest('#fb')) closeMenu(); });
+  }});
+
+add({ch:4, title:'Practice: scrolling',
+  text:`Some pages are longer than the screen. <b>Scrolling</b> moves the page up and down, like rolling a scroll of paper.<br><br>Roll the mouse <b>wheel</b> toward you to go down. There is a present at the bottom!`,
+  tipT:'🌀 No wheel?', tip:`Drag the bar on the right edge. On a laptop touchpad, slide <b>two fingers</b> up or down. On a phone or tablet, swipe the page with one finger.`,
+  art:() => {
+    const items = ['🍎 Apples','🍌 Bananas','🍇 Grapes','🍊 Oranges','🍓 Strawberries','🍉 Watermelon','🍍 Pineapple','🥝 Kiwi','🍒 Cherries','🍑 Peaches','🍐 Pears','🥭 Mango'];
+    return `<div class="play"><div class="pmsg" id="sm">Scroll down to find the present ⬇</div><div class="scrollbox" id="sb">${items.map((t, i) => `<div class="it">${t}${i % 3 === 2 ? ' <small style="color:#9aa0bb">keep going ⬇</small>' : ''}</div>`).join('')}<div class="gift"><span>🎁</span>You found the present! Well done!</div></div></div>`;
+  },
+  init(el){
+    const sb = el.querySelector('#sb'), sm = el.querySelector('#sm'); let done = false;
+    sb.addEventListener('scroll', () => {
+      if (!done && sb.scrollTop + sb.clientHeight >= sb.scrollHeight - 12){ done = true; sm.innerHTML = '🎉 You reached the bottom! Now scroll back <span>up</span> to the top.'; confetti(el, 40); }
+      else if (done && sb.scrollTop < 5){ sm.innerHTML = '⭐ Perfect! You can scroll up and down.'; }
+    });
+  }});
+
+add({ch:4, title:'Practice: dragging',
+  text:`<b>Dragging</b> moves things around the screen.<br><br>Point at the letter, <b>press and hold</b> the left button, move the mouse to the mailbox, then <b>let go</b>.`,
+  tipT:'📂 Where you will use it', tip:`Dragging is how you move a photo into a folder, or move a window to another part of the screen.`,
+  art:`<div class="play" id="gp"><div class="pmsg" id="gm">Drag the letter into the mailbox</div><div class="mailbox" id="mb">📮<small>Mailbox</small></div><div class="dragitem" id="lt" style="left:9%;top:42%">✉️</div></div>`,
+  init(el){
+    const gp = el.querySelector('#gp'), lt = el.querySelector('#lt'), mb = el.querySelector('#mb'), gm = el.querySelector('#gm');
+    let dx = 0, dy = 0, drag = false;
+    const over = () => { const a = lt.getBoundingClientRect(), b = mb.getBoundingClientRect(); const cx = a.left + a.width / 2, cy = a.top + a.height / 2; return cx > b.left - 20 && cx < b.right + 20 && cy > b.top - 20 && cy < b.bottom + 20; };
+    lt.addEventListener('pointerdown', e => { drag = true; lt.setPointerCapture(e.pointerId); const r = lt.getBoundingClientRect(); dx = e.clientX - r.left; dy = e.clientY - r.top; lt.classList.add('dragging'); gm.innerHTML = 'Keep holding… now move to the <span>mailbox</span>'; });
+    lt.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const g = gp.getBoundingClientRect();
+      lt.style.left = Math.max(0, Math.min(g.width - 90, e.clientX - g.left - dx)) + 'px';
+      lt.style.top = Math.max(0, Math.min(g.height - 90, e.clientY - g.top - dy)) + 'px';
+      mb.classList.toggle('hot', over());
+    });
+    const end = () => {
+      if (!drag) return; drag = false; lt.classList.remove('dragging'); mb.classList.remove('hot');
+      if (over()){
+        lt.style.display = 'none'; gm.innerHTML = '🎉 Delivered! You dragged and dropped it!'; confetti(gp, 50);
+        const again = document.createElement('button'); again.className = 'bigbtn'; again.textContent = '↺ Try again';
+        again.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5';
+        again.onclick = () => { again.remove(); lt.style.display = ''; lt.style.left = '9%'; lt.style.top = '42%'; gm.textContent = 'Drag the letter into the mailbox'; };
+        gp.appendChild(again);
+      } else gm.innerHTML = 'You let go too early. That is OK, <span>try again!</span>';
+    };
+    lt.addEventListener('pointerup', end); lt.addEventListener('pointercancel', end);
+  }});
+
+add({ch:4, title:'Practice: typing',
+  text:`Click in the white box, then type your name. Press <b>Enter</b> when you are done.<ul><li><b>Space bar</b>: the long key, makes a gap</li><li><b>⌫ Backspace</b>: rubs out a mistake</li><li><b>⇧ Shift</b>: hold it while pressing a letter for a CAPITAL</li><li><b>Enter ↵</b>: "I am done"</li></ul>`,
+  tipT:'👀 Find the blinking line', tip:`The little blinking line is called the <b>cursor</b>. It shows where your next letter will appear.`,
+  art:() => {
+    const rows = ['QWERTYUIOP'.split('').concat(['Back']), 'ASDFGHJKL'.split('').concat(['Enter']), ['Shift'].concat('ZXCVBNM'.split('')), ['Space']];
+    const nm = {Back:'⌫ Back', Enter:'Enter ↵', Shift:'⇧ Shift', Space:'Space bar'};
+    const kb = rows.map(r => `<div class="row">${r.map(k => `<button data-k="${k}" class="${k === 'Space' ? 'space' : nm[k] ? 'wide' : ''}">${nm[k] || k}</button>`).join('')}</div>`).join('');
+    return `<div class="kwrap"><div class="kscreen" id="ks"><span id="kt"></span><span class="caret"></span></div><input class="kin" id="kin" placeholder="Click here, then type your name" autocomplete="off" spellcheck="false"><div class="hello" id="kh"></div><div class="okb" id="okb">${kb}</div></div>`;
+  },
+  init(el, ctx){
+    const kin = el.querySelector('#kin'), kt = el.querySelector('#kt'), kh = el.querySelector('#kh');
+    let shift = false;
+    const lit = k => { const b = el.querySelector(`#okb [data-k="${k}"]`); if (!b) return; b.classList.add('lit'); ctx.after(() => b.classList.remove('lit'), 250); };
+    const sync = () => { kt.textContent = kin.value; };
+    const enter = () => { const v = kin.value.trim(); kh.textContent = v ? `Hello, ${v}! 👋 Nice to meet you!` : 'Type your name first, then press Enter.'; if (v) confetti(el, 40); };
+    kin.addEventListener('input', sync);
+    kin.addEventListener('keydown', e => {
+      const k = e.key === ' ' ? 'Space' : e.key === 'Backspace' ? 'Back' : e.key.length === 1 ? e.key.toUpperCase() : e.key;
+      lit(k);
+      if (e.key === 'Enter') enter();
+    });
+    el.querySelectorAll('#okb button').forEach(b => b.onclick = () => {
+      const k = b.dataset.k; lit(k);
+      if (k === 'Back') kin.value = kin.value.slice(0, -1);
+      else if (k === 'Space') kin.value += ' ';
+      else if (k === 'Enter') enter();
+      else if (k === 'Shift'){ shift = !shift; b.style.background = shift ? '#ffd23f' : ''; return; }
+      else { kin.value += shift ? k : k.toLowerCase(); }
+      if (shift && k !== 'Shift'){ shift = false; el.querySelector('#okb [data-k="Shift"]').style.background = ''; }
+      sync();
+    });
+  }});
+
+add({ch:4, title:'Practice: windows',
+  text:`Each program opens in its own box called a <b>window</b>. Three buttons in the top corner control it:<ul><li><b>—</b> hides it (it waits on the taskbar)</li><li><b>▢</b> makes it fill the screen</li><li><b>✕</b> closes it</li></ul>Try all the tasks below the picture!`,
+  tipT:'🍎 On a Mac', tip:`The buttons are three coloured circles on the <b>left</b>: red closes, yellow hides, green fills the screen.`,
+  art:`<div class="desk" id="dk"><button class="dicon" id="di"><span class="di">📝</span>Notes</button><div class="win" id="wn"><div class="tb"><span>📝 My Notes</span><button id="bmin" aria-label="Hide">—</button><button id="bmax" aria-label="Fill the screen">▢</button><button id="bx" class="x" aria-label="Close">✕</button></div><div class="wb">Dear diary,<br>Today I learned how to use a computer! 😊</div></div><div class="taskbar"><div class="start">⊞</div><button class="tbapp" id="tba">📝 Notes</button><div class="clock">10:30</div></div></div>
+   <ul class="checks" id="ck"><li data-t="min">Hide it with —</li><li data-t="back">Bring it back from the taskbar</li><li data-t="max">Fill the screen with ▢</li><li data-t="x">Close it with ✕</li><li data-t="open">Double-click Notes to open it again</li></ul>`,
+  init(el){
+    const w = el.querySelector('#wn'), tba = el.querySelector('#tba'), di = el.querySelector('#di');
+    const done = t => { const li = el.querySelector(`#ck [data-t="${t}"]`); if (li && !li.classList.contains('done')){ li.classList.add('done'); if (el.querySelectorAll('#ck .done').length === 5) confetti(el); } };
+    el.querySelector('#bmin').onclick = () => { w.classList.add('min'); tba.classList.add('glow'); done('min'); };
+    tba.onclick = () => { if (w.classList.contains('min')){ w.classList.remove('min'); tba.classList.remove('glow'); done('back'); } };
+    el.querySelector('#bmax').onclick = () => { w.classList.toggle('max'); done('max'); };
+    el.querySelector('#bx').onclick = () => { w.classList.add('gone'); w.classList.remove('max'); tba.hidden = true; done('x'); };
+    dbl(di, () => di.classList.add('sel'), () => { di.classList.remove('sel'); w.classList.remove('gone', 'min'); tba.hidden = false; tba.classList.remove('glow'); done('open'); });
+  }});
+
+add({ch:4, title:'Files and folders',
+  text:`A <b>file</b> is one thing you save: a letter, a photo, a song.<br><br>A <b>folder</b> holds files together, just like a paper folder. Folders can even go inside other folders!`,
+  tipT:'🏷️ Name it clearly', tip:`Give files names you will recognise later, like <b>Birthday photos 2026</b> or <b>Letter to Sam</b>.`,
+  art:() => SVG(
+    P(560,90,1,'pop',.1,`<rect width="190" height="330" rx="12" fill="#8a90b0"/><rect x="14" y="16" width="162" height="92" rx="8" fill="#b9bfd6"/><rect x="14" y="222" width="162" height="92" rx="8" fill="#b9bfd6"/><rect x="70" y="52" width="50" height="12" rx="6" fill="#555c80"/><rect x="70" y="258" width="50" height="12" rx="6" fill="#555c80"/>`) +
+    `<g class="ff-drawer">${T(574,122,`<rect width="162" height="92" rx="8" fill="#d3d8ea" stroke="#8a90b0" stroke-width="3"/><rect x="56" y="36" width="50" height="12" rx="6" fill="#555c80"/><text x="81" y="80" font-size="16" font-weight="900" fill="#1d2140" text-anchor="middle">Documents</text>`)}</g>` +
+    `<g class="ff-folder">${T(310,190,D.folder() + `<text x="45" y="52" font-size="15" font-weight="900" fill="#7a5b00" text-anchor="middle">Letters</text>`,1.3)}</g>` +
+    `<g class="ff-paper">${T(70,170,D.doc(),1.25)}</g>` +
+    tx(108,300,'Letter to Sam',{fs:20,c:'#2f80ed'}) + tx(368,310,'Folder',{fs:20,c:'#e09b00'}) + tx(655,450,'Storage',{fs:20,c:'#4f5578'}) +
+    `<g class="ff-path"><rect x="95" y="360" width="440" height="56" rx="28" fill="#e7f8ee"/><text x="315" y="396" font-size="22" font-weight="900" fill="#23a455" text-anchor="middle">Documents › Letters › Letter to Sam</text></g>`
+  )});
+
+add({ch:4, title:'Turning the computer off',
+  text:`When you are finished, click <b>Start</b>, then <b>Power</b>, then <b>Shut down</b>. Wait for the screen to go dark.<br><br>Do not just pull the plug: you could lose your work.`,
+  tipT:'😴 Laptop shortcut', tip:`You can simply <b>close the lid</b>. The laptop goes to sleep and wakes up when you open it again.`,
+  art:() => SVG(
+    `<rect x="70" y="20" width="660" height="410" rx="18" fill="#2d3250"/>` + D.land(86,36,628,378) +
+    `<rect x="86" y="372" width="628" height="42" fill="#1d2140" opacity=".9"/><rect x="100" y="377" width="34" height="32" rx="8" fill="#2f80ed"/><path d="M108 384h8v8h-8zM118 384h8v8h-8zM108 394h8v8h-8zM118 394h8v8h-8z" fill="#fff"/>` +
+    `<g class="sd-menu"><rect x="96" y="160" width="250" height="210" rx="12" fill="#fff"/><text x="120" y="200" font-size="20" font-weight="800" fill="#1d2140">📄 Documents</text><text x="120" y="240" font-size="20" font-weight="800" fill="#1d2140">🌐 Internet</text><text x="120" y="280" font-size="20" font-weight="800" fill="#1d2140">⚙️ Settings</text><line x1="110" x2="330" y1="320" y2="320" stroke="#e6e8f0" stroke-width="2"/><circle cx="132" cy="350" r="15" fill="#ffe3e7"/><path d="M126 345a8 8 0 1 0 12 0M132 340v8" fill="none" stroke="#e0344f" stroke-width="3" stroke-linecap="round"/><text x="156" y="357" font-size="18" font-weight="800" fill="#4f5578">Power</text></g>` +
+    `<g class="sd-sub"><rect x="190" y="230" width="190" height="130" rx="12" fill="#fff" stroke="#c9cfe2" stroke-width="2"/><rect class="sd-hl" x="198" y="282" width="174" height="36" rx="8" fill="#ffe3e7"/><text x="214" y="266" font-size="19" font-weight="800" fill="#1d2140">😴 Sleep</text><text x="214" y="307" font-size="19" font-weight="800" fill="#e0344f">⏻ Shut down</text><text x="214" y="348" font-size="19" font-weight="800" fill="#1d2140">↻ Restart</text></g>` +
+    `<g class="sd-black"><rect x="86" y="36" width="628" height="378" fill="#0d0f1f"/><text x="400" y="230" font-size="28" font-weight="800" fill="#c9cfe2" text-anchor="middle">Shutting down…</text></g>` +
+    `<g class="sd-cur">${D.cursor(1.3)}</g>` +
+    `<text x="400" y="475" font-size="26" font-weight="900" fill="#23a455" text-anchor="middle" class="sd-c1">1. Click Start</text>` +
+    `<text x="400" y="475" font-size="26" font-weight="900" fill="#23a455" text-anchor="middle" class="sd-c2">2. Click Power</text>` +
+    `<text x="400" y="475" font-size="26" font-weight="900" fill="#e0344f" text-anchor="middle" class="sd-c3">3. Click Shut down</text>` +
+    `<text x="400" y="475" font-size="26" font-weight="900" fill="#4f5578" text-anchor="middle" class="sd-c4">4. Wait for the screen to go dark ✓</text>`
+  )});
+
+add(Object.assign({ch:4, title:'Quick check',
+  text:`One more little question. Take your time.`},
+  quiz('How do you <b>open</b> a folder on the desktop?', ['Click it once','Double-click it','Press the power button'], 1, 'Two quick clicks open it. One click only selects it.')));
+
+</script>
+<script>
+/* ===== CHAPTER 5: THE INTERNET ===== */
+chap(5, `The internet connects computers all over the world. Let us see how it works, and how to use it.`, ['What it is','How it reaches your home','Wi-Fi','How messages travel','Websites','The web browser','Addresses','Searching','Email','Video calls']);
+
+add({ch:5, title:'What is the internet?',
+  text:`The <b>internet</b> is millions of computers all over the world, <b>connected together</b>, so they can send each other messages, pictures and videos in the blink of an eye.`,
+  tipT:'🛣️ Think of it like this', tip:`The world's road system, but for information instead of cars. Messages zoom along the roads from one computer to another.`,
+  art:() => {
+    const pts = [[130,95,'💻'],[670,95,'📱'],[70,250,'🏠'],[730,250,'🏢'],[130,405,'🏥'],[670,405,'🏫'],[400,40,'🖥️'],[400,462,'📺']];
+    const pairs = [[0,5],[1,4],[2,3],[6,7],[0,3],[1,2],[6,4],[7,1]];
+    const cs = ['#e53965','#ffb020','#23a455','#7c4dff'];
+    return SVG(
+      P(400,250,1,'pop',.1,A('pulse',0,D.globe(150))) +
+      pairs.map(([a, b], i) => { const d = `M${pts[a][0]} ${pts[a][1]}Q400 250 ${pts[b][0]} ${pts[b][1]}`; return `<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".85" class="dash"/>` + mover(d, 2.6 + (i % 3) * .5, .8 + i * .3, dot(cs[i % 4], 7)); }).join('') +
+      pts.map((p, i) => bub(p[0], p[1], p[2], ['#d6f5ff','#ffe3c2','#dff7df','#efe3ff'][i % 4], .3 + i * .12, 34)).join('')
+    );
+  }});
+
+add({ch:5, title:'How the internet gets into your home',
+  text:`You pay an <b>internet provider</b> (often your phone or cable company). A cable brings the internet into your home, to a box called a <b>router</b>.<br><br>The router shares the internet with all your devices.`,
+  tipT:'🚥 The box with lights', tip:`If the internet stops working, try this: unplug the router, wait 30 seconds, and plug it back in. It fixes problems surprisingly often!`,
+  art:() => SVG(
+    `<rect x="0" y="375" width="800" height="125" fill="#ecd9b8"/><rect x="0" y="370" width="800" height="8" fill="#7fc97f"/>` +
+    P(40,150,1,'drop',.1,`<rect width="150" height="225" rx="6" fill="#5d6bff"/>${[0,1,2,3,4,5].map(r => [0,1,2].map(c => `<rect x="${18 + c * 42}" y="${18 + r * 34}" width="28" height="20" rx="3" fill="#cfe1ff"/>`).join('')).join('')}<path d="M110 0V-50M95 -40L110 -50L125 -40" stroke="#3d4466" stroke-width="5" fill="none"/>`) +
+    rings(150,100,30,'#5d6bff',2,4) +
+    lab(115,62,'Internet provider','#3f51b5',.6,17) +
+    `<path d="M120 375V430H500V350" fill="none" stroke="#3d4466" stroke-width="9"/><path d="M120 375V430H500V350" fill="none" stroke="#ffd23f" stroke-width="3" class="dash"/>` +
+    mover('M120 375V430H500V350',2.4,.8,dot('#ffb020',8)) + mover('M120 375V430H500V350',2.4,2,dot('#e53965',8)) +
+    lab(300,470,'Cable under the ground','#4f5578',1,17) +
+    P(420,85,1,'pop',.4,`<path d="M0 105L170 0L340 105z" fill="#ff7a59"/><rect x="20" y="105" width="300" height="180" fill="#fff4e0"/>`) +
+    rings(500,320,40,'#2f80ed',3,5,2.4) +
+    P(465,290,.55,'pop',.9,D.router()) +
+    lab(500,265,'Router','#2f80ed',1.2,17) +
+    P(580,250,.4,'pop',1.4,D.laptop(D.desk(8,9,184,114))) +
+    P(690,240,.5,'pop',1.6,D.phone(D.desk(5,12,54,94))) +
+    P(650,170,1,'pop',1.8,D.wifi('#2f80ed',.8)) +
+    tx(660,140,'Wi-Fi',{fs:20,c:'#2f80ed',cls:'fade',dl:1.9})
+  )});
+
+add({ch:5, title:'Wi-Fi: internet through the air',
+  text:`<b>Wi-Fi</b> sends the internet through the air using invisible radio waves, so no cable is needed.<br><br>To join, choose your network's <b>name</b> from the list and type its <b>password</b>.`,
+  tipT:'🏷️ Look for the sticker', tip:`The Wi-Fi name and password are often printed on a sticker on the router itself.`,
+  art:() => SVG(
+    rings(280,290,150,'#2f80ed',4,6,3) +
+    P(150,230,2,'pop',.1,D.router()) +
+    P(520,90,.7,'pop',.6,D.laptop(D.desk(8,9,184,114))) + P(560,62,1,'pop',.8,D.wifi('#23a455',.55)) +
+    P(690,230,.75,'pop',.9,D.phone(D.desk(5,12,54,94))) + P(714,212,1,'pop',1.1,D.wifi('#23a455',.5)) +
+    P(520,300,.6,'pop',1.2,D.tablet(D.desk(9,12,112,146))) + P(560,280,1,'pop',1.4,D.wifi('#23a455',.5)) +
+    P(70,395,1,'rise',1.6,`<rect width="380" height="90" rx="14" fill="#fffbe6" stroke="#e3b100" stroke-width="3" stroke-dasharray="8 6"/><text x="20" y="38" font-size="21" font-weight="800" fill="#1d2140">Wi-Fi name: <tspan fill="#2f80ed">HOME-1234</tspan></text><text x="20" y="72" font-size="21" font-weight="800" fill="#1d2140">Password: <tspan fill="#e53965">blue-tiger-58</tspan></text>`) +
+    tx(260,385,'Sticker on the router (example)',{fs:16,c:'#7a5b00',cls:'fade',dl:1.7})
+  )});
+
+add({ch:5, title:'How a message travels',
+  text:`When you send a message, the computer cuts it into small pieces called <b>packets</b>. Each piece finds its own way through many computers, then they are put back together at the other end.<br><br>Press <b>Send</b> and watch!`,
+  tipT:'🧩 Like a puzzle in the post', tip:`Imagine mailing a puzzle as separate envelopes, each with the address and its piece number. They can travel different roads and still be put back together.`,
+  art:() => {
+    const N = {Y:[150,240], R1:[280,110], R2:[280,370], R3:[420,240], R4:[560,110], R5:[560,370], S:[650,240]};
+    const L = [['Y','R1'],['Y','R2'],['R1','R3'],['R2','R3'],['R1','R4'],['R3','R4'],['R3','R5'],['R2','R5'],['R4','S'],['R5','S']];
+    let s = L.map(([a, b]) => `<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}" stroke="#c5cdf0" stroke-width="7" stroke-linecap="round"/>`).join('');
+    ['R1','R2','R3','R4','R5'].forEach(k => s += T(N[k][0], N[k][1], `<circle r="24" fill="#3f51b5"/><path d="M-10 -4h20M10 -4l-6-6M-10 4h20M-10 4l6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`));
+    s += P(30,190,.55,'pop',.1,D.laptop(`<rect x="8" y="9" width="184" height="114" fill="#ffe9d6"/>` + T(100,70,D.face({hair:'#c9c9c9',glasses:1,shirt:'#e53965'}),.68))) + tx(85,312,'You',{fs:22,c:'#e53965'});
+    s += P(660,190,.55,'pop',.2,D.laptop(`<rect x="8" y="9" width="184" height="114" fill="#e3f0ff"/>` + T(100,70,D.face({hair:'#6b4a2f',shirt:'#23a455'}),.68))) + tx(715,312,'Sam',{fs:22,c:'#23a455'});
+    s += `<rect x="30" y="20" width="250" height="50" rx="12" fill="#fff" stroke="#e53965" stroke-width="3"/><text x="155" y="54" font-size="22" font-weight="900" fill="#e53965" text-anchor="middle">"See you Sunday!"</text>`;
+    s += `<g id="slots">${[0,1,2,3].map(i => `<rect x="${430 + i * 88}" y="430" width="80" height="46" rx="10" fill="#f1f3f9" stroke="#c5cdf0" stroke-width="3"/><text class="sl" x="${470 + i * 88}" y="461" font-size="20" font-weight="900" fill="#23a455" text-anchor="middle"></text>`).join('')}</g><text x="420" y="461" font-size="18" font-weight="800" fill="#4f5578" text-anchor="end">Sam receives:</text>`;
+    const cols = ['#e53965','#ff8a00','#7c4dff','#00a3a3'];
+    s += cols.map((c, i) => `<g class="pk" style="display:none">${T(-28,-19,D.env(c,56,38))}<circle cx="24" cy="-18" r="13" fill="${c}"/><text x="24" y="-12" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">${i + 1}</text></g>`).join('');
+    return SVG(s) + `<button class="bigbtn" id="snd">✉ Send the message</button>`;
+  },
+  init(el, ctx){
+    const N = {Y:[150,240], R1:[280,110], R2:[280,370], R3:[420,240], R4:[560,110], R5:[560,370], S:[650,240]};
+    const routes = [['Y','R1','R4','S'],['Y','R2','R5','S'],['Y','R1','R3','R5','S'],['Y','R2','R3','R4','S']];
+    const words = ['See ','you ','Sun','day!'];
+    const pk = [...el.querySelectorAll('.pk')], sl = [...el.querySelectorAll('.sl')], btn = el.querySelector('#snd');
+    let running = false;
+    btn.onclick = () => {
+      if (running) return; running = true; btn.textContent = '✉ Sending…';
+      sl.forEach(t => t.textContent = '');
+      const t0 = performance.now(), dur = [2600, 2900, 3700, 4000], delay = [0, 300, 600, 900];
+      const done = [false, false, false, false];
+      ctx.raf(now => {
+        let all = true;
+        routes.forEach((r, i) => {
+          const pts = r.map(k => N[k]);
+          let t = (now - t0 - delay[i]) / dur[i];
+          if (t < 0){ all = false; return; }
+          if (t >= 1){ t = 1; if (!done[i]){ done[i] = true; sl[i].textContent = words[i].trim(); pk[i].style.display = 'none'; } return; }
+          all = false;
+          const seg = pts.length - 1, f = t * seg, k = Math.min(seg - 1, Math.floor(f)), u = f - k;
+          const x = pts[k][0] + (pts[k + 1][0] - pts[k][0]) * u, y = pts[k][1] + (pts[k + 1][1] - pts[k][1]) * u;
+          pk[i].style.display = ''; pk[i].setAttribute('transform', `translate(${x} ${y})`);
+        });
+        if (all){ running = false; btn.textContent = '🎉 Message complete! Send again?'; confetti(el, 40); return false; }
+      });
+    };
+  }});
+
+add({ch:5, title:'Websites live on servers',
+  text:`A <b>website</b> is a set of pages stored on a powerful computer called a <b>server</b>.<br><br>When you visit a website, your computer <b>asks</b> the server for a page, and the server <b>sends it back</b>, all in about a second.`,
+  tipT:'📚 Like a library', tip:`The server is a library that never closes. You ask for a book (a web page) and a copy is sent straight to your screen.`,
+  art:() => SVG(
+    P(60,170,.95,'pop',.1,D.laptop(`<g class="ws-page"><rect x="8" y="9" width="184" height="114" fill="#fff"/><rect x="8" y="9" width="184" height="24" fill="#2f80ed"/><text x="100" y="27" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">Weather Today</text><text x="60" y="88" font-size="40" text-anchor="middle">☀️</text><text x="140" y="85" font-size="26" font-weight="900" fill="#1d2140" text-anchor="middle">72°</text></g>`)) +
+    tx(155,380,'Your computer',{fs:22,c:'#3f51b5'}) +
+    [0,1,2].map(i => P(540 + i * 72,150,.85,'pop',.3 + i * .15,D.rack())).join('') +
+    tx(645,310,'Server',{fs:24,c:'#3f51b5'}) + tx(645,338,'stores websites',{fs:18,c:'#4f5578',w:700}) +
+    `<path d="M290 205H530" stroke="#c5cdf0" stroke-width="5" stroke-dasharray="8 8"/><path d="M290 265H530" stroke="#c5cdf0" stroke-width="5" stroke-dasharray="8 8"/>` +
+    `<g class="ws-req">${T(280,182,D.env('#e53965',46,32))}</g>` +
+    `<g class="ws-res">${T(492,240,`<rect width="42" height="50" rx="4" fill="#fff" stroke="#2f80ed" stroke-width="3"/><rect x="5" y="6" width="32" height="8" fill="#2f80ed"/><text x="21" y="40" font-size="18" text-anchor="middle">☀️</text>`)}</g>` +
+    tx(410,190,'1. "Weather page, please!"',{fs:18,c:'#e53965',halo:5}) +
+    tx(410,320,'2. "Here it is!"',{fs:18,c:'#2f80ed',halo:5})
+  )});
+
+add({ch:5, title:'The web browser',
+  text:`A <b>web browser</b> is the app you use to visit websites. Common ones are <b>Google Chrome</b>, <b>Microsoft Edge</b>, <b>Safari</b> and <b>Firefox</b>.<br><br>They all look much the same.`,
+  tipT:'⬅️ Made a wrong turn?', tip:`Press the <b>Back</b> arrow in the top corner to return to the page you were on before.`,
+  art:() => SVG(
+    P(30,50,1,'pop',.1,
+      `<rect width="740" height="420" rx="16" fill="#e7eaf3"/>` +
+      `<path d="M20 42V18Q20 10 28 10H190Q198 10 198 18V42z" fill="#fff"/><text x="40" y="33" font-size="16" font-weight="800" fill="#1d2140">☀️ Weather</text><text x="182" y="32" font-size="14" fill="#9aa0bb" text-anchor="end">✕</text>` +
+      `<path d="M204 42V20Q204 13 211 13H356Q363 13 363 20V42z" fill="#d6dbea"/><text x="222" y="34" font-size="16" font-weight="800" fill="#4f5578">📰 News</text>` +
+      `<rect x="0" y="42" width="740" height="48" fill="#fff"/>` +
+      `<circle cx="38" cy="66" r="16" fill="#eef1f8"/><path d="M45 66H31M37 60L31 66L37 72" stroke="#1d2140" stroke-width="3" fill="none" stroke-linecap="round"/>` +
+      `<circle cx="82" cy="66" r="16" fill="#eef1f8"/><path d="M75 66H89M83 60L89 66L83 72" stroke="#9aa0bb" stroke-width="3" fill="none" stroke-linecap="round"/>` +
+      `<circle cx="126" cy="66" r="16" fill="#eef1f8"/><path d="M133 66a7 7 0 1 1-2.5-5.4M131 56v5h-5" stroke="#1d2140" stroke-width="3" fill="none" stroke-linecap="round"/>` +
+      `<rect x="160" y="50" width="566" height="32" rx="16" fill="#eef1f8"/><text x="178" y="72" font-size="16">🔒</text><text x="202" y="72" font-size="17" font-weight="700" fill="#1d2140">https://www.example.com/weather</text>` +
+      `<rect x="0" y="90" width="740" height="330" fill="#fff"/><rect x="0" y="90" width="740" height="56" fill="#2f80ed"/><text x="30" y="127" font-size="26" font-weight="900" fill="#fff">Weather Today</text>` +
+      `<text x="560" y="270" font-size="90" text-anchor="middle" class="pulse">☀️</text><text x="560" y="350" font-size="40" font-weight="900" fill="#1d2140" text-anchor="middle">72° Sunny</text>` +
+      `<rect x="30" y="290" width="330" height="12" rx="6" fill="#e6e8f0"/><rect x="30" y="314" width="290" height="12" rx="6" fill="#e6e8f0"/><text x="30" y="370" font-size="20" font-weight="800" fill="#1a47c9" text-decoration="underline">See next week ›</text>`
+    ) +
+    lab(140,22,'Tabs: many pages open at once','#ff8a00',.7,15) +
+    lab(70,210,'Back','#e53965',1,17) + arrow(68,192,68,134,'#e53965',1,4) +
+    lab(170,260,'Refresh','#23a455',1.3,17) + arrow(160,242,156,134,'#23a455',1.3,4) +
+    lab(470,210,'Address bar: the website name','#7c4dff',1.6,17) + arrow(470,192,470,135,'#7c4dff',1.6,4) +
+    lab(330,452,'The web page','#2f80ed',1.9,19)
+  )});
+
+add({ch:5, title:'Web addresses',
+  text:`Every website has an <b>address</b>, just like a house has a street address. Type it into the address bar at the top of the browser and press <b>Enter</b>.<br><br>Tap each coloured part to learn what it means.`,
+  tipT:'🔤 Spelling matters', tip:`One wrong letter can take you to a completely different website, so type addresses carefully.`,
+  art:() => `<div class="urlbar" id="ub"><button data-p="0" style="background:#23a455">🔒</button><button data-p="1" style="background:#2f80ed">https://</button><button data-p="2" style="background:#7c4dff">www.</button><button data-p="3" style="background:#e53965">example</button><button data-p="4" style="background:#ff8a00">.com</button><button data-p="5" style="background:#00a3a3">/weather</button></div><div class="urlinfo" id="ui">👆 Tap any coloured part of the address above.</div>`,
+  init(el){
+    const info = [
+      ['🔒 The padlock','The connection is <b>private</b>: nobody can listen in between you and the website. But careful: it does <b>not</b> prove the website is honest.'],
+      ['https://','The <b>s</b> stands for <b>secure</b>. Good websites start like this. You usually do not need to type it.'],
+      ['www.','Short for <b>World Wide Web</b>. Many addresses work without it.'],
+      ['example','The <b>name</b> of the website. Read this part carefully: tricksters use look-alike names such as <b>amaz0n</b> (with a zero) or <b>paypa1</b>.'],
+      ['.com','The <b>ending</b>. Others you will see: <b>.org</b> (charities), <b>.gov</b> (US government), <b>.edu</b> (schools), <b>.co.uk</b> (UK companies).'],
+      ['/weather','Which <b>page</b> of the website you are looking at, like a room number in a building.']
+    ];
+    const cols = ['#23a455','#2f80ed','#7c4dff','#e53965','#ff8a00','#00a3a3'];
+    el.querySelectorAll('#ub button').forEach(b => b.onclick = () => {
+      el.querySelectorAll('#ub button').forEach(x => x.classList.remove('cur')); b.classList.add('cur');
+      const [h, t] = info[+b.dataset.p];
+      const u = el.querySelector('#ui'); u.style.borderColor = cols[+b.dataset.p];
+      u.innerHTML = `<b style="color:${cols[+b.dataset.p]}">${h}</b><br>${t}`;
+    });
+  }});
+
+add({ch:5, title:'Searching the internet',
+  text:`Do not know a website's address? <b>Search</b> for it! Type a few words into the search box, press <b>Enter</b>, then click one of the <b>blue links</b>.`,
+  tipT:'📢 Watch for ads', tip:`Results marked <b>Sponsored</b> or <b>Ad</b> are paid advertisements. They are not always the best or safest choice.`,
+  art:`<div class="mock"><div class="mtop"><i style="background:#ff6159"></i><i style="background:#ffbd2e"></i><i style="background:#28c941"></i><div class="maddr">🔒 search.example.com</div></div><div class="mbody"><div class="logo"><span style="color:#2f80ed">S</span><span style="color:#e53965">e</span><span style="color:#ffb020">a</span><span style="color:#2f80ed">r</span><span style="color:#23a455">c</span><span style="color:#e53965">h</span></div><div class="sbox"><div class="sin" id="sin"></div><button class="sgo" id="sgo">🔍 Search</button></div><div id="sres"></div></div></div>`,
+  init(el, ctx){
+    const sin = el.querySelector('#sin'), sgo = el.querySelector('#sgo'), res = el.querySelector('#sres');
+    const q = 'weather today'; let i = 0, phase = 0, wait = 0;
+    const results = [
+      ['<span class="ad">Sponsored</span>Best Weather App – Download Now!','ads.example.net'],
+      ['Weather Today: Sunny, 72°','www.weather.example.com'],
+      ['10-Day Forecast for Your Town','www.forecast.example.org']
+    ];
+    ctx.every(() => {
+      if (wait > 0){ wait--; return; }
+      if (phase === 0){
+        if (i <= q.length){ sin.innerHTML = q.slice(0, i) + '<span class="caret" style="display:inline-block;width:3px;height:1em;background:#2f80ed;vertical-align:-3px;animation:blink 1s infinite"></span>'; i++; }
+        else { phase = 1; wait = 2; }
+      } else if (phase === 1){
+        sgo.classList.add('press'); ctx.after(() => sgo.classList.remove('press'), 250);
+        res.innerHTML = results.map((r, j) => `<div class="res" style="animation-delay:${j * .25}s"><div class="rt">${r[0]}</div><div class="ru">${r[1]}</div></div>`).join('');
+        phase = 2; wait = 22;
+      } else { res.innerHTML = ''; sin.textContent = ''; i = 0; phase = 0; wait = 2; }
+    }, 180);
+  }});
+
+add({ch:5, title:'Email',
+  text:`<b>Email</b> is like a letter that arrives in seconds, anywhere in the world, for free.<br><br>Everyone has their own email address, and it always has an <b>@</b> sign in the middle. You say it "at".`,
+  tipT:'📎 Be careful with attachments', tip:`Only open attachments and links from people you know. If a message from a friend seems strange, phone them to check it is really from them.`,
+  art:() => SVG(
+    P(40,150,.75,'pop',.1,D.laptop(`<rect x="8" y="9" width="184" height="114" fill="#ffe9d6"/>` + T(100,70,D.face({hair:'#c9c9c9',glasses:1,shirt:'#e53965'}),.68))) +
+    P(610,150,.75,'pop',.3,D.laptop(`<rect x="8" y="9" width="184" height="114" fill="#e3f0ff"/>` + T(100,70,D.face({hair:'#6b4a2f',shirt:'#23a455'}),.68))) +
+    P(400,95,1,'pop',.5,A('float',0,D.cloud() + `<text y="12" font-size="34" font-weight="900" fill="#3f51b5" text-anchor="middle">@</text>`)) +
+    `<path d="M200 170Q400 -20 620 170" fill="none" stroke="#c5cdf0" stroke-width="4" stroke-dasharray="8 8"/>` +
+    mover('M200 170Q400 -20 620 170',3,.8,T(-28,-19,D.env('#e53965',56,38))) +
+    mover('M200 170Q400 -20 620 170',3,2.3,`<text font-size="26" text-anchor="middle">❤️</text>`) +
+    `<rect x="40" y="340" width="720" height="80" rx="40" fill="#f1f3f9"/>` +
+    tx(380,394,'mary.smith',{fs:40,c:'#2f80ed',a:'end',w:900}) + tx(402,394,'@',{fs:44,c:'#ff8a00',w:900}) + tx(424,394,'example.com',{fs:40,c:'#23a455',a:'start',w:900}) +
+    lab(280,460,'Your name','#2f80ed',1.2,17) + lab(402,460,'at','#ff8a00',1.4,17) + lab(540,460,'Email company','#23a455',1.6,17)
+  )});
+
+add({ch:5, title:'Video calls',
+  text:`With a <b>video call</b> you can <b>see and talk</b> to family anywhere in the world, free over the internet.<br><br>Popular apps include <b>FaceTime</b>, <b>WhatsApp</b>, <b>Zoom</b> and <b>Google Meet</b>.`,
+  tipT:'💡 Look your best', tip:`Sit facing a window or a lamp so your family can see your face clearly, and hold the tablet or phone at eye level.`,
+  art:() => SVG(
+    P(70,110,1.3,'slL',.1,D.tablet(`<rect x="9" y="12" width="112" height="146" fill="#e3f0ff"/>` + T(65,92,D.face({hair:'#6b4a2f',shirt:'#23a455'}),.9) + `<rect x="85" y="18" width="30" height="40" rx="5" fill="#ffe9d6" stroke="#fff" stroke-width="2"/>` + T(100,40,D.face({hair:'#c9c9c9',glasses:1,shirt:'#e53965'}),.25))) +
+    P(560,110,1.3,'slR',.2,D.tablet(`<rect x="9" y="12" width="112" height="146" fill="#ffe9d6"/>` + T(65,92,D.face({hair:'#c9c9c9',glasses:1,shirt:'#e53965'}),.9) + `<rect x="85" y="18" width="30" height="40" rx="5" fill="#e3f0ff" stroke="#fff" stroke-width="2"/>` + T(100,40,D.face({hair:'#6b4a2f',shirt:'#23a455'}),.25))) +
+    `<path d="M250 210H550" stroke="#c5cdf0" stroke-width="4" stroke-dasharray="8 8"/><path d="M550 260H250" stroke="#c5cdf0" stroke-width="4" stroke-dasharray="8 8"/>` +
+    mover('M250 210H550',1.6,.6,dot('#3f51b5',8)) + mover('M250 210H550',1.6,1.4,dot('#3f51b5',8)) +
+    mover('M550 260H250',1.6,1,dot('#e53965',8)) + mover('M550 260H250',1.6,1.8,dot('#e53965',8)) +
+    ['❤️','💛','💜'].map((h, i) => `<text x="${370 + i * 30}" y="330" font-size="34" class="note" style="animation-delay:${i}s">${h}</text>`).join('') +
+    tx(155,440,'You',{fs:24,c:'#e53965',cls:'fade',dl:.8}) + tx(645,440,'Family far away',{fs:24,c:'#23a455',cls:'fade',dl:1})
+  )});
+
+add(Object.assign({ch:5, title:'Quick check',
+  text:`You have learned so much about the internet. One quick question!`},
+  quiz('Which app do you use to <b>visit websites</b>?', ['🌐 A web browser','🧮 The calculator','🖨️ The printer'], 0, 'Chrome, Edge, Safari and Firefox are all web browsers.')));
+
+/* ===== CHAPTER 6: STAYING SAFE ===== */
+chap(6, `The internet is mostly a wonderful place. A few simple habits keep the tricksters away.`, ['Strong passwords','Scam emails','Fake warnings','Scam phone calls','Safe website addresses','Safe or scam game','Updates','Stop, think, ask']);
+
+add({ch:6, title:'The internet is like a big city',
+  text:`Most places are friendly and helpful. But, like any city, there are a few <b>tricksters</b> who try to fool people into giving them <b>money</b> or <b>private information</b>.`,
+  tipT:'🛡️ Good news', tip:`You do not need to be a computer expert to stay safe. You only need a few good habits, and you will learn them on the next pages.`,
+  art:() => {
+    const b = [[20,180,110,'#ff7a59'],[140,120,90,'#5d9bff'],[240,200,100,'#ffc94d'],[350,90,120,'#7c4dff'],[480,170,90,'#23a455'],[580,130,100,'#e53965'],[690,190,95,'#00a3a3']];
+    let s = `<rect width="800" height="500" fill="#eaf6ff"/><circle cx="680" cy="70" r="40" fill="#ffd23f"/>`;
+    b.forEach(([x, y, w, c], i) => {
+      let win = '';
+      for (let r = 0; r < Math.floor((380 - y) / 40); r++) for (let k = 0; k < Math.floor(w / 34); k++) win += `<rect x="${x + 12 + k * 32}" y="${y + 16 + r * 40}" width="18" height="22" rx="3" fill="#fff" opacity=".8"/>`;
+      s += P(0,0,1,'rise',i * .12,`<rect x="${x}" y="${y}" width="${w}" height="${400 - y}" rx="6" fill="${c}"/>${win}`);
+    });
+    s += `<rect y="400" width="800" height="100" fill="#c9cfe2"/><rect y="440" width="800" height="8" fill="#fff" opacity=".7"/>`;
+    s += bub(90,110,'💬','#fff',1,30) + bub(300,60,'❤️','#fff',1.2,30) + bub(560,80,'📚','#fff',1.4,30);
+    s += P(650,330,1.1,'fade',1.6,A('bob',0,D.trick())) + P(720,250,1,'pop',2,A('pulse',0,`<circle r="24" fill="#fff" stroke="#e0344f" stroke-width="4"/><text y="10" font-size="28" font-weight="900" fill="#e0344f" text-anchor="middle">?</text>`));
+    s += P(330,330,1.1,'pop',.9,D.face({hair:'#c9c9c9',glasses:1,shirt:'#7c4dff'})) + P(440,320,1,'pop',2.4,A('pulse',0,D.shield()));
+    s += lab(395,470,'You + good habits = safe','#23a455',2.6,20);
+    return SVG(s);
+  }});
+
+add({ch:6, title:'Strong passwords',
+  text:`A <b>password</b> is a secret word that locks your accounts. The best passwords are <b>long</b>. Three or four random words work great, like <b>purple-tiger-river-58</b>.<ul><li>Never tell anyone your password</li><li>Use a different one for each important account</li><li>Keep them in a notebook at home, not on a note stuck to the screen</li></ul>`,
+  tipT:'⚠️ Practice only', tip:`Never type your real password into a practice page like this one. Make up a pretend one!`,
+  art:`<div class="pw"><svg viewBox="-60 -60 120 120" class="pwlock" id="pwl">${D.lock('#e0344f')}</svg><input class="kin" id="pwi" placeholder="Type a pretend password" autocomplete="off" spellcheck="false"><div class="meter" id="pwm"><i></i><i></i><i></i><i></i><i></i></div><div class="verdict" id="pwv">Start typing…</div><ul class="pwchk" id="pwc"><li data-c="len">12 or more letters</li><li data-c="num">Has a number</li><li data-c="up">Has a CAPITAL letter</li><li data-c="sym">Has a symbol like - ! ?</li><li data-c="com">Not an easy guess</li></ul><button class="bigbtn alt" id="pwe">Show me a good example</button></div>`,
+  init(el){
+    const inp = el.querySelector('#pwi'), m = [...el.querySelectorAll('#pwm i')], v = el.querySelector('#pwv'), lock = el.querySelector('#pwl');
+    const common = ['password','123456','qwerty','111111','abc123','letmein','iloveyou','admin','welcome','12345'];
+    const lv = [['Very weak 😟','#e0344f'],['Weak 😕','#ff7a59'],['Okay 🙂','#ffb020'],['Strong 💪','#7cc95a'],['Very strong! 🎉','#1fa85a']];
+    const check = () => {
+      const p = inp.value, lo = p.toLowerCase();
+      const c = {len: p.length >= 12, num: /\d/.test(p), up: /[A-Z]/.test(p), sym: /[^A-Za-z0-9]/.test(p), com: p.length > 0 && !common.some(w => lo.includes(w))};
+      Object.keys(c).forEach(k => el.querySelector(`#pwc [data-c="${k}"]`).classList.toggle('ok', c[k]));
+      if (!p){ m.forEach(x => x.style.background = ''); v.textContent = 'Start typing…'; v.style.color = ''; lock.classList.remove('closed'); return; }
+      let s = 0;
+      if (p.length >= 8) s++; if (p.length >= 12) s++; if (p.length >= 16) s++;
+      if ([c.num, c.up, c.sym].filter(Boolean).length >= 2) s++;
+      if (!c.com) s = 0;
+      s = Math.min(4, s);
+      m.forEach((x, i) => x.style.background = i <= s ? lv[s][1] : '');
+      v.textContent = lv[s][0]; v.style.color = lv[s][1];
+      lock.classList.toggle('closed', s >= 3);
+      lock.querySelector('rect').setAttribute('fill', s >= 3 ? '#1fa85a' : '#e0344f');
+    };
+    inp.addEventListener('input', check);
+    el.querySelector('#pwe').onclick = () => { inp.value = 'Purple-Tiger-River-58'; check(); };
+  }});
+
+add({ch:6, title:'Spot the scam email',
+  text:`Scammers send emails that <b>look</b> like they come from your bank, a delivery company, or the government.<br><br>This one is fake. Can you find the <b>6 warning signs</b>? Click anything that looks suspicious.`,
+  tipT:'☎️ When in doubt', tip:`Do not click anything in the email. Call the company using the number on the back of your card, or on a letter you trust.`,
+  art:`<div class="email"><div class="eh"><b>From:</b> Your Bank Security <span class="flag" data-f="0">&lt;security@yourbank-alerts.info&gt;</span><br><b>Subject:</b> <span class="flag" data-f="1">URGENT!! Your account will be CLOSED in 24 hours</span></div><div class="eb"><span class="flag" data-f="2">Dear Customer,</span><br>We have detected unusual activity. <span class="flag" data-f="3">Please verify you're identity now</span> or lose access forever.<br><span class="fakebtn flag" data-f="4">👉 Click here to verify</span><br><span class="flag" data-f="5">Reply with your card number and PIN to unlock your account.</span><br>Thank you, Security Team</div></div><div class="flaginfo" id="fi"><span class="ct">Found 0 of 6</span><br>Click on the parts of the email that look wrong.</div><button class="bigbtn alt" id="fall">Show me all of them</button>`,
+  init(el){
+    const why = [
+      'The sender address is strange: a real bank uses its own name, not "yourbank-alerts.info".',
+      'It rushes and scares you. Tricksters use URGENT and threats so you do not stop to think.',
+      'It does not use your name. Your real bank knows who you are.',
+      'Spelling mistakes: it should say "your identity". Real companies check their spelling.',
+      'A button asking you to click and "verify". It could take you to a fake website.',
+      'It asks for your card number and PIN. A real bank will NEVER ask for these by email.'
+    ];
+    const fi = el.querySelector('#fi'); const found = new Set();
+    const mark = f => {
+      found.add(f); el.querySelector(`.flag[data-f="${f}"]`).classList.add('found');
+      fi.innerHTML = `<span class="ct">Found ${found.size} of 6 ${found.size === 6 ? '🎉' : ''}</span><br>🚩 ${why[f]}`;
+      if (found.size === 6) confetti(el);
+    };
+    el.querySelectorAll('.flag').forEach(s => s.onclick = () => mark(+s.dataset.f));
+    el.querySelector('#fall').onclick = () => { [0,1,2,3,4,5].forEach(f => { found.add(f); el.querySelector(`.flag[data-f="${f}"]`).classList.add('found'); }); fi.innerHTML = '<span class="ct">All 6 warning signs</span><br>' + why.map(w => '🚩 ' + w).join('<br>'); };
+  }});
+
+add({ch:6, title:'Fake warning pop-ups',
+  text:`Sometimes a scary message suddenly fills the screen, maybe with loud beeping, saying your computer has a <b>virus</b> and you must <b>call a number</b>.<br><br><b>It is fake.</b><ul><li>Do not call the number</li><li>Do not click on it</li><li>Close the web browser</li><li>Still stuck? Turn the computer off and on again</li></ul>`,
+  tipT:'🙅 Remember', tip:`Microsoft, Apple and your bank will <b>never</b> put a phone number on your screen and ask you to call.`,
+  art:() => SVG(
+    `<rect x="40" y="30" width="720" height="400" rx="16" fill="#2d3250"/>` + D.land(56,46,688,368) +
+    P(400,220,1,'pop',.3,A('shake',0,`<rect x="-260" y="-150" width="520" height="300" rx="14" fill="#fff" stroke="#e0344f" stroke-width="8"/><rect x="-260" y="-150" width="520" height="60" rx="14" fill="#e0344f"/><rect x="-260" y="-110" width="520" height="20" fill="#e0344f"/><text y="-108" font-size="30" font-weight="900" fill="#fff" text-anchor="middle" class="blink">⚠ WARNING! VIRUS FOUND!</text><text y="-40" font-size="22" font-weight="800" fill="#1d2140" text-anchor="middle">Your computer is infected!</text><text y="0" font-size="22" font-weight="800" fill="#1d2140" text-anchor="middle">Call support NOW:</text><text y="50" font-size="36" font-weight="900" fill="#e0344f" text-anchor="middle">1-888-555-0199</text><text y="100" font-size="18" font-weight="800" fill="#4f5578" text-anchor="middle">Do not turn off your computer!</text>`)) +
+    P(660,370,1,'pop',1.2,`<circle r="56" fill="#fff"/><text y="16" font-size="52" text-anchor="middle">📞</text>${D.no(52)}`) +
+    lab(170,390,'FAKE!','#e0344f',1.6,30) +
+    `<text x="680" y="105" font-size="44" class="blink">🚨</text>`
+  )});
+
+add({ch:6, title:'Scam phone calls and messages',
+  text:`Tricksters also <b>phone</b>, <b>text</b> or message you, pretending to be the bank, the government, tech support, or even a grandchild in trouble.<ul><li>Never pay with <b>gift cards</b>, wire transfers or crypto</li><li>Never let a caller <b>control your computer</b></li><li>Never share your <b>PIN, passwords</b> or codes sent to your phone</li><li><b>Hang up</b>, then call back on a number you already trust</li></ul>`,
+  tipT:'👪 Family safe word', tip:`A real grandchild will not mind if you hang up and call their parents to check. Some families agree on a secret "safe word" too.`,
+  art:() => {
+    const bubble = (cls, t1, t2) => `<g class="${cls}"><rect x="250" y="60" width="300" height="96" rx="22" fill="#fff" stroke="#e53965" stroke-width="4"/><path d="M270 156L250 186L300 156z" fill="#fff" stroke="#e53965" stroke-width="4" stroke-linejoin="round"/><rect x="268" y="150" width="34" height="10" fill="#fff"/><text x="400" y="100" font-size="20" font-weight="800" fill="#1d2140" text-anchor="middle">${t1}</text><text x="400" y="132" font-size="20" font-weight="800" fill="#1d2140" text-anchor="middle">${t2}</text></g>`;
+    const row = (y, icon, t, dl) => P(470, y, 1, 'slR', dl, `<rect width="310" height="78" rx="18" fill="#fff0f3"/>${icon}<text x="110" y="35" font-size="20" font-weight="900" fill="#1d2140">${t[0]}</text><text x="110" y="60" font-size="17" font-weight="700" fill="#4f5578">${t[1]}</text>`);
+    return SVG(
+      P(90,180,2,'pop',.1,A('ring',0,D.phone(`<rect x="5" y="12" width="54" height="94" fill="#1d2140"/><text x="32" y="40" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">Unknown</text><text x="32" y="51" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">caller</text><circle cx="18" cy="88" r="8" fill="#e0344f"/><circle cx="46" cy="88" r="8" fill="#23a455"/>`))) +
+      rings(155,300,60,'#e53965',3,4) +
+      bubble('sp1','"This is your bank.','Read me your PIN."') + bubble('sp2','"Your computer has a','virus. Let me in!"') +
+      bubble('sp3','"Grandma, I am in trouble!','Send gift cards!"') + bubble('sp4','"You owe taxes.','Pay right now!"') +
+      row(225, T(50,39,`<g transform="scale(.5) translate(-60 -38)">${D.giftcard()}</g>` + D.no(30)), ['Gift cards','No real company asks'], .6) +
+      row(315, T(50,39,`<text y="13" font-size="34" text-anchor="middle">🖥️</text>` + D.no(30)), ['Remote control','Never let a caller in'], .8) +
+      row(405, T(50,39,`<text y="13" font-size="34" text-anchor="middle">🔢</text>` + D.no(30)), ['PIN or codes','Keep them secret'], 1)
+    );
+  }});
+
+add({ch:6, title:'Safe website addresses',
+  text:`Before typing anything private, look at the <b>address bar</b>. The padlock 🔒 means the connection is private, but a scam site can have one too.<br><br>So also <b>read the name carefully</b>. Is each address below real or suspicious?`,
+  tipT:'🔍 The real owner', tip:`Look at the part just before the first single <b>/</b>. The last two pieces there (like <b>irs.gov</b>) tell you who really owns the site.`,
+  art:`<div class="addr" id="ad"></div>`,
+  init(el){
+    const items = [
+      ['https://www.amazon.com', true, 'Real. The name is spelled correctly and ends in .com.'],
+      ['https://www.amaz0n-prize.shop', false, 'Suspicious! A zero instead of the letter o, the word "prize", and an odd .shop ending.'],
+      ['https://www.irs.gov', true, 'Real. US government websites end in .gov.'],
+      ['https://yourbank.com.verify-account.info/login', false, 'Suspicious! The real owner is verify-account.info. The bank name at the front is a trick.']
+    ];
+    el.querySelector('#ad').innerHTML = items.map((it, i) => `<div class="row"><code>🔒 ${it[0]}</code><div class="ab"><button data-i="${i}" data-a="1">✅ Looks real</button><button data-i="${i}" data-a="0">🚩 Suspicious</button><span class="r"></span></div></div>`).join('');
+    let right = 0;
+    el.querySelectorAll('.ab button').forEach(b => b.onclick = () => {
+      const it = items[+b.dataset.i], ok = (b.dataset.a === '1') === it[1], r = b.parentNode.querySelector('.r');
+      r.innerHTML = (ok ? '🎉 Correct! ' : '🤔 Look again. ') + it[2]; r.style.color = ok ? 'var(--good)' : 'var(--bad)';
+      if (ok && !b.parentNode.dataset.done){ b.parentNode.dataset.done = 1; right++; if (right === items.length) confetti(el); }
+    });
+  }});
+
+add({ch:6, title:'Game: safe or scam?',
+  text:`Read each situation and decide: is it <b>safe</b>, or is it a <b>scam</b>? Trust your new instincts!`,
+  tipT:'🧠 The pattern', tip:`Scams usually <b>rush</b> you, <b>scare</b> you, or promise something <b>too good to be true</b>.`,
+  art:`<div class="game" id="gm"></div>`,
+  init(el){
+    const Q = [
+      ['🏆','An email says you won a lottery you never entered. You just need to pay a small fee to collect it.', false, 'Scam! Real prizes never ask you to pay to collect them.'],
+      ['⚙️','Your computer’s own Settings say updates are ready to install.', true, 'Safe! Updates from the computer’s own settings keep you protected.'],
+      ['📞','A caller says he is from Microsoft and needs to control your computer to remove a virus.', false, 'Scam! Microsoft does not phone people. Hang up.'],
+      ['🎁','Your "grandson" texts from a new number asking you to buy gift cards, urgently, and keep it secret.', false, 'Scam! Call your grandson on his usual number, or his parents, to check.'],
+      ['🔒','You type your bank’s address yourself, carefully, and see the padlock.', true, 'Safe! Typing the address yourself is the safest way to visit.'],
+      ['🚨','A pop-up flashes: "Your computer is infected! Call this number now!"', false, 'Scam! Close the browser. Never call the number.'],
+      ['🩺','Your doctor’s office calls to remind you of the appointment you booked. They do not ask for money or passwords.', true, 'Safe! A reminder that asks for nothing private is normal.']
+    ];
+    let i = 0, score = 0;
+    const g = el.querySelector('#gm');
+    const show = () => {
+      if (i >= Q.length){ g.innerHTML = `<div class="scard"><span class="sic">🏆</span>You scored ${score} out of ${Q.length}! ${score >= 6 ? 'You are a scam spotter!' : 'Great practice!'}</div><button class="bigbtn" id="gr">↺ Play again</button>`; g.querySelector('#gr').onclick = () => { i = 0; score = 0; show(); }; confetti(el); return; }
+      const q = Q[i];
+      g.innerHTML = `<div class="gscore">Question ${i + 1} of ${Q.length} · Score ${score}</div><div class="scard"><span class="sic">${q[0]}</span><span>${q[1]}</span></div><div class="gbtns"><button class="gsafe" data-a="1">✅ Safe</button><button class="gscam" data-a="0">🚩 Scam</button></div><div class="fb" id="gf"></div>`;
+      g.querySelectorAll('.gbtns button').forEach(b => b.onclick = () => {
+        const ok = (b.dataset.a === '1') === q[2], f = g.querySelector('#gf');
+        if (ok) score++;
+        f.className = 'fb ' + (ok ? 'good' : 'bad'); f.innerHTML = (ok ? '🎉 Right! ' : '❌ Not this time. ') + q[3];
+        g.querySelector('.gbtns').innerHTML = `<button class="bigbtn" id="gn">Next ▶</button>`;
+        g.querySelector('#gn').onclick = () => { i++; show(); };
+      });
+    };
+    show();
+  }});
+
+add({ch:6, title:'Keep your devices up to date',
+  text:`<b>Updates</b> fix weak spots that tricksters could use. When your computer, tablet or phone asks to update <b>from its own settings</b>, say yes.<br><br>Most computers also come with free virus protection built in, like <b>Microsoft Defender</b> on Windows. Keep it switched on.`,
+  tipT:'🪤 Fake updates', tip:`A <b>website</b> that says "your software is out of date, download this now" is a trick. Real updates come from the device's Settings.`,
+  art:() => SVG(
+    P(150,70,1.6,'pop',.1,D.laptop(D.desk(8,9,184,114) + `<rect x="95" y="62" width="92" height="52" rx="6" fill="#fff" stroke="#2f80ed" stroke-width="2"/><text x="141" y="80" font-size="9" font-weight="900" fill="#1d2140" text-anchor="middle">Updates ready</text><rect x="106" y="90" width="70" height="16" rx="8" fill="#2f80ed"/><text x="141" y="102" font-size="8.5" font-weight="900" fill="#fff" text-anchor="middle">Restart now</text>`)) +
+    P(150,60,1,'pop',.6,A('spin',0,`<path d="M0 -38A38 38 0 1 1 -38 0" fill="none" stroke="#23a455" stroke-width="9" stroke-linecap="round"/><path d="M-50 -6L-38 8L-24 -6" fill="none" stroke="#23a455" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`)) +
+    P(640,150,1.1,'pop',.9,A('pulse',0,D.shield('#23a455'))) +
+    lab(250,430,'From Settings: say YES ✓','#23a455',1.2,19) +
+    P(530,300,1,'pop',1.5,`<rect width="240" height="110" rx="12" fill="#fff" stroke="#e0344f" stroke-width="4"/><text x="120" y="36" font-size="17" font-weight="900" fill="#e0344f" text-anchor="middle">Your software is old!</text><rect x="50" y="56" width="140" height="34" rx="17" fill="#e0344f"/><text x="120" y="79" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">Download now</text>`) +
+    P(770,300,1,'pop',1.8,D.no(26)) +
+    lab(650,450,'From a website: NO ✗','#e0344f',2,19)
+  )});
+
+add({ch:6, title:'Stop. Think. Ask.',
+  text:`Whenever something online asks you to <b>click, pay or share</b>, especially if it feels urgent or scary, remember three words.`,
+  tipT:'⏳ Take your time', tip:`Tricksters want you to hurry. Real banks, real companies and real family will always give you time to check.`,
+  art:() => SVG(
+    P(90,40,1,'pop',.1,`<rect x="50" y="380" width="20" height="80" fill="#555c80"/><rect width="120" height="380" rx="26" fill="#2d3250"/><circle class="tl-r" cx="60" cy="70" r="44" fill="#e0344f"/><circle class="tl-y" cx="60" cy="190" r="44" fill="#ffc94d"/><circle class="tl-g" cx="60" cy="310" r="44" fill="#23a455"/>`) +
+    `<g class="tl-r"><text x="270" y="112" font-size="64" font-weight="900" fill="#e0344f">STOP</text><text x="272" y="148" font-size="22" font-weight="800" fill="#4f5578">Do not rush. Take a breath.</text></g>` +
+    `<g class="tl-y"><text x="270" y="232" font-size="64" font-weight="900" fill="#e09b00">THINK</text><text x="272" y="268" font-size="22" font-weight="800" fill="#4f5578">Is it scary, urgent, or too good to be true?</text></g>` +
+    `<g class="tl-g"><text x="270" y="352" font-size="64" font-weight="900" fill="#23a455">ASK</text><text x="272" y="388" font-size="22" font-weight="800" fill="#4f5578">Check with someone you trust.</text></g>`
+  )});
+
+/* ===== CHAPTER 7: FINISH ===== */
+add({ch:7, title:'Look at everything you learned!',
+  text:`You started with nothing, and now you know all of this. That is a real achievement!`,
+  tipT:'🌱 Keep going', tip:`Practise a little every day. Many <b>public libraries</b> and <b>senior centres</b> offer free computer help, and a friend or family member can sit with you while you try email or a video call.`,
+  art:() => `<ul class="recap">${[
+    ['💡','A computer is a helper that follows instructions'],
+    ['🖥️','Monitor, computer box, keyboard, mouse and speakers'],
+    ['⚙️','In → think → out → store'],
+    ['🖱️','Click, double-click, scroll, drag and type'],
+    ['🌍','The internet connects computers around the world'],
+    ['🔎','Browsers, addresses, searching, email and video calls'],
+    ['🔒','Strong passwords and spotting scams'],
+    ['🚦','Stop, think, ask']
+  ].map((r, i) => `<li style="animation-delay:${i * .25}s"><i style="animation-delay:${i * .25 + .2}s">${r[0]}</i>${r[1]} <span style="margin-left:auto;color:var(--good);font-size:1.4em">✓</span></li>`).join('')}</ul>`});
+
+add({ch:7, lay:'wide', title:'Congratulations!',
+  text:`You finished the course. Type your name under the certificate, then print it if you like.<br><br><b>Well done!</b> 🎉`,
+  art:() => {
+    const corner = c => `<svg class="corner ${c}" viewBox="0 0 100 100"><path d="M4 96V30Q4 4 30 4H96" fill="none" stroke="#c9a227" stroke-width="3.5"/><path d="M13 96V36Q13 13 36 13H96" fill="none" stroke="#1d2a5b" stroke-width="1.6"/><circle cx="24" cy="24" r="6.5" fill="#c9a227"/><path d="M24 36Q32 32 36 24Q42 38 56 33Q47 44 36 37Q38 50 27 56Q32 43 24 36z" fill="#c9a227" opacity=".85"/><circle cx="62" cy="13" r="2.5" fill="#c9a227"/><circle cx="13" cy="62" r="2.5" fill="#c9a227"/></svg>`;
+    let star = '';
+    for (let i = 0; i < 48; i++){ const a = Math.PI * i / 24, r = i % 2 ? 80 : 94; star += `${i ? 'L' : 'M'}${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`; }
+    const seal = `<svg class="sealsvg" viewBox="0 0 200 240"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc6f"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#f3d36b"/></linearGradient><path id="sarc" d="M100 100m-55 0a55 55 0 1 1 110 0a55 55 0 1 1-110 0"/></defs><path d="M68 150L42 236L74 214L94 240L102 160z" fill="#b8323f"/><path d="M132 150L158 236L126 214L106 240L98 160z" fill="#d6455a"/><path d="${star}z" fill="url(#sg)"/><circle cx="100" cy="100" r="70" fill="#1d2a5b"/><circle cx="100" cy="100" r="64" fill="none" stroke="#c9a227" stroke-width="2" stroke-dasharray="3 4"/><text font-size="12.5" font-weight="900" fill="#f3d36b" letter-spacing="2.6"><textPath href="#sarc">★ COMPUTER LITERACY ★ COMPLETED ★</textPath></text><text x="100" y="114" font-size="38" text-anchor="middle">🏆</text></svg>`;
+    return `<div class="cert" id="ct"><div class="cpaper">${corner('tl')}${corner('tr')}${corner('bl')}${corner('br')}
+      <div class="cin">
+        <div class="cstars">★ ★ ★</div>
+        <h2>Certificate</h2>
+        <div class="csub"><span></span>of Completion<span></span></div>
+        <p class="cthis">This certificate is proudly presented to</p>
+        <div class="nm" id="cn">Your Name</div>
+        <p class="cfor">for successfully completing the <b>Computer Literacy</b> course, and learning<br>how to use a computer and the internet <b>safely and confidently</b>.</p>
+        <div class="cicons"><span>💡</span><span>🖥️</span><span>🖱️</span><span>🌍</span><span>🛡️</span></div>
+        <div class="cfoot">
+          <div class="sig"><div class="line" id="cd"></div><span>Date</span></div>
+          ${seal}
+          <div class="sig"><div class="line script">Well done!</div><span>Signature</span></div>
+        </div>
+      </div></div></div><div class="certctl"><input id="cin" placeholder="Type your name here" autocomplete="off"><button class="bigbtn" id="cpr">🖨️ Print</button><button class="bigbtn alt" id="cag">↺ Start again</button></div>`;
+  },
+  init(el, ctx){
+    el.querySelector('#cd').textContent = new Date().toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'});
+    const cin = el.querySelector('#cin'), cn = el.querySelector('#cn');
+    try { const v = localStorage.getItem(KEY + '-name'); if (v){ cin.value = v; cn.textContent = v; } } catch (e){}
+    cin.addEventListener('input', () => { cn.textContent = cin.value || 'Your Name'; try { localStorage.setItem(KEY + '-name', cin.value); } catch (e){} });
+    el.querySelector('#cpr').onclick = () => window.print();
+    el.querySelector('#cag').onclick = () => go(0);
+    confetti(el, 80); ctx.after(() => confetti(el, 60), 1500);
+  }});
+
+</script>
+<script>start();</script>
+</body>
+</html>

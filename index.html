@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Literacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Cinzel:wght@700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="menuBtn" class="tbtn" aria-label="Show all slides">☰ <span>All slides</span></button>
+  <div id="chap"></div>
+  <div class="tools">
+    <button id="say" class="tbtn" aria-label="Read this slide out loud">🔊 <span>Read to me</span></button>
+    <button id="smaller" class="tbtn" aria-label="Make words smaller">A−</button>
+    <button id="bigger" class="tbtn" aria-label="Make words bigger">A+</button>
+  </div>
+</header>
+<main id="stage"></main>
+<footer>
+  <button id="prev" class="nav">◀ Back</button>
+  <div id="prog"><div id="track"><div id="bar"></div></div><div id="count"></div></div>
+  <button id="next" class="nav go">Next ▶</button>
+</footer>
+<div id="menu" hidden><div class="panel" id="mpanel"></div></div>
+<script src="js/engine.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/s1.js"></script>
+<script src="js/s2.js"></script>
+<script src="js/s3.js"></script>
+<script>start();</script>
+</body>
+</html>
