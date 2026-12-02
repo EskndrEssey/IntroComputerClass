@@ -415,6 +415,7 @@ add({ch:7, lay:'wide', title:'Congratulations!',
         <p class="cthis">This certificate is proudly presented to</p>
         <div class="nm" id="cn">Your Name</div>
         <p class="cfor">for successfully completing the <b>Computer Literacy</b> course, and learning<br>how to use a computer and the internet <b>safely and confidently</b>.</p>
+        <p class="cby">Presented by the <b>Eritrean Community New Generation Association (ECNGA)</b><br>as part of our community's Computer Literacy program.</p>
         <div class="cicons"><span>💡</span><span>🖥️</span><span>🖱️</span><span>🌍</span><span>🛡️</span></div>
         <div class="cfoot">
           <div class="sig"><div class="line" id="cd"></div><span>Date</span></div>

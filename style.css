@@ -345,6 +345,8 @@ svg.scene *{transform-box:fill-box}
 .cert .nm{font-family:'Great Vibes','Brush Script MT',cursive;font-size:7.5cqw;line-height:1.15;color:#1d2a5b;border-bottom:.25cqw solid #c9a227;min-width:55%;padding:0 3cqw;margin:.4cqw 0 1cqw;animation:fadeUp .8s both}
 .cfor{font-size:1.75cqw;line-height:1.5;margin:0;color:#2d3760}
 .cfor b{color:#a8801a}
+.cby{font-size:1.5cqw;line-height:1.5;margin:1.2cqw 0 0;color:#4a5375;font-style:italic}
+.cby b{color:#1d2a5b;font-style:normal}
 .cicons{display:flex;gap:2cqw;font-size:2.6cqw;margin:1.4cqw 0 .6cqw}
 .cicons span{width:4.6cqw;height:4.6cqw;border-radius:50%;display:grid;place-items:center;background:#fff;border:.2cqw solid #c9a227}
 .cfoot{display:flex;align-items:flex-end;justify-content:space-between;width:100%;margin-top:auto}
